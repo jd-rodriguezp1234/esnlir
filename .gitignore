@@ -1,0 +1,11 @@
+**gittoken*
+**data
+**datasets
+**niltestenv
+**.ipynb_checkpoints
+**/__pycache__
+**.tsv
+**.csv
+**.pt
+**.bin
+**/models
