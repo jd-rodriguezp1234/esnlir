@@ -8,28 +8,57 @@ from typing import Any, List
 from joblib import Parallel, delayed
 from tqdm import tqdm
 
+import spacy
 import numpy as np
 
 from auto_nli.extraction.config import acceptedNamespaces, tagRE, CPU_COUNT
 from auto_nli.extraction.parsing import Extractor
 from auto_nli.extraction.utils import make_folder
+from auto_nli.extraction.pair_formation import PairExtactor
+from auto_nli.extraction.utils import load_dump
 
-class WikipediaCollector:
+
+class Collector:
     """Main class for collection"""
-    def __init__(self, text: Any, min_sentence_length: int, collection_folder: str):
-        self.text = text
+    def __init__(
+        self,
+        dump_path: str,
+        min_sentence_length: int,
+        collection_folder: str,
+        connectors: dict,
+        n_neighbors: int,
+        strategies: list[str],
+        ratio_neutral: float,
+        sentence_parser: str,
+        subject_tags: list[str],
+        predicate_tags: list[str]
+    ):
+        self.dump = load_dump(dump_path)
         self.min_sentence_length = min_sentence_length
         (self.urlbase,
         self.templateNamespace,
         self.knownNamespaces,
         self.templatePrefix,
-        self.modulePrefix) = self.__extract_template_namespaces(text)
+        self.modulePrefix) = self.__extract_template_namespaces()
         self.collection_folder = collection_folder
         self.file_paths = []
         make_folder(self.collection_folder)
 
-    @staticmethod
-    def __extract_template_namespaces(text: Any):
+        self.connectors = connectors
+        self.n_neighbors = n_neighbors
+        self.strategies = strategies
+        self.ratio_neutral = ratio_neutral
+
+        try:
+            self.sentence_parser = spacy.load(sentence_parser)
+        except:
+            os.system(f"python -m spacy download {sentence_parser}")
+            self.sentence_parser = spacy.load(sentence_parser)
+
+        self.subject_tags = subject_tags
+        self.predicate_tags = predicate_tags
+
+    def __extract_template_namespaces(self):
         """Extracts template and module info from dump
         :param text: the text of a wikipedia file dump.
         """
@@ -38,7 +67,7 @@ class WikipediaCollector:
         templatePrefix = ''
         modulePrefix = ''
         knownNamespaces = set(['Template'])
-        for line in text:
+        for line in self.dump:
             line = line #.decode('utf-8')
             m = tagRE.search(line)
             if not m:
@@ -72,7 +101,7 @@ class WikipediaCollector:
         last_id = ''
         inText = False
         redirect = False
-        for line in self.text:
+        for line in self.dump:
             if '<' not in line:     # faster than doing re.search()
                 if inText:
                     page.append(line)
@@ -108,18 +137,17 @@ class WikipediaCollector:
                 colon = title.find(':')
                 if (colon < 0 or (title[:colon] in acceptedNamespaces) and id != last_id and
                         not redirect and not title.startswith(self.templateNamespace)):
-                    file_path = os.path.join(self.collection_folder, f"{id}.json")
+                    file_path = os.path.join(self.collection_folder, f"{id}.npy")
                     self.file_paths.append(file_path)
-                    with open(file_path, "w") as f:
-                        json.dump(
-                            {
-                                "id": id,
-                                "revid": revid,
-                                "title": title,
-                                "page": page
-                            },
-                            f
-                        )
+                    np.save(
+                        file_path,
+                        {
+                            "id": id,
+                            "revid": revid,
+                            "title": title,
+                            "page": page
+                        }
+                    )
                     last_id = id
                 id = ''
                 revid = ''
@@ -129,26 +157,31 @@ class WikipediaCollector:
 
     def extract_page_text(self, file_path: str):
         """Extracts text from single page"""
-        with open(file_path, "r") as f:
-            file_data = json.load(f)
-            id = file_data["id"]
-            revid = file_data["revid"]
-            urlbase = self.urlbase
-            title = file_data["title"]
-            page = file_data["page"]        
+        file_data = np.load(file_path, allow_pickle=True).tolist()
+        id = file_data["id"]
+        revid = file_data["revid"]
+        urlbase = self.urlbase
+        title = file_data["title"]
+        page = file_data["page"]        
         extractor = Extractor(id, revid, urlbase, title, page, self.min_sentence_length)
-        gc.collect()
-        with open(file_path, "w") as f:
-            json.dump(
-                {
-                "id": id,
-                "revid": revid,
-                "urlbase": urlbase,
-                "title": title,
-                "text": extractor.extract()
-            },
-            f
-        )
+        page_data = {
+            "id": id,
+            "revid": revid,
+            "urlbase": urlbase,
+            "title": title,
+            "text": extractor.extract()
+        }
+        PairExtactor(
+            self.connectors,
+            file_path,
+            page_data,
+            self.n_neighbors,
+            self.strategies,
+            self.ratio_neutral,
+            self.sentence_parser,
+            self.subject_tags,
+            self.predicate_tags
+        ).extract_entailments()
 
     def extract_chunk_article_texts(self, chunk: list[str]):
         for file_path in chunk:

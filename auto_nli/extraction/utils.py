@@ -2,8 +2,11 @@
 import os
 import bz2
 import gzip
-
 import json
+import random
+import numpy as np
+import torch
+
 
 def load_dump(filename: str, mode: str='rt', encoding: str='utf-8'):
     """
@@ -27,3 +30,16 @@ def make_folder(path: str):
     """Creates folder"""
     if not os.path.exists(path):
         os.makedirs(path)
+
+def seed_everything(seed=42):
+    """"
+    Seed everything.
+    """   
+    random.seed(seed)
+    os.environ['PYTHONHASHSEED'] = str(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+

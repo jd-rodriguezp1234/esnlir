@@ -13,4 +13,9 @@ DEC_POINT_PATTERN = "[0-9]\.[0-9]"
 # Decimal point temp replacement (to avoid splitting numbers)
 DEC_REPLACEMENT = "{|DECPOINTREPL|}"
 
+# CPU count for parallel processes
 CPU_COUNT = os.cpu_count()
+
+# Default number of pairments for a sentence
+# If zero or less take all the sentences not in the same paragraph
+NEUTRAL_PAIRS_PER_SENTENCE = -1.0
