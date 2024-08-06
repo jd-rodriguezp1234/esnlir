@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "auto_nli"
+version = "0.1.0"
+description = "Automatically extract a NLI dataset and train models based on it"
+authors = ["Johan Rodriguez"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+jupyter = "^1.0.0"
+notebook = "^7.2.1"
+joblib = "^1.4.2"
+tqdm = "^4.66.5"
+pandas = "^2.2.2"
+numpy = "^2.0.1"
+unidecode = "^1.3.8"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
