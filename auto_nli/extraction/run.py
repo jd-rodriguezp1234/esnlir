@@ -1,4 +1,5 @@
 import json
+import time
 import argparse
 
 import warnings
@@ -10,6 +11,9 @@ from auto_nli.extraction.utils import seed_everything, load_json
 
 
 if __name__ == '__main__':
+
+    start = time.time()
+    print("Starting premise-hypotheses pair collection")
     parser = argparse.ArgumentParser()
     parser.add_argument("--config-file", help="Configuration file path")
     args = parser.parse_args()
@@ -25,3 +29,5 @@ if __name__ == '__main__':
     )
 
     article_collector.run()
+    end = time.time()
+    print(f"WHOLE PROCESS DURATION: {end - start}")

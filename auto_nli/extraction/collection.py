@@ -230,6 +230,7 @@ class Collector:
             pair for pair in page_pairs
             if self.check_pair_completeness(pair)
         ]
+
         if len(page_pairs) == 0:
             return []
         return page_pairs

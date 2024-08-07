@@ -1,0 +1,19 @@
+/data/TESIS/nli-refactor/params/extraction/eswiki.json
+Separating pages into multiple files for parallelization
+Traceback (most recent call last):
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 30, in <module>
+    
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 272, in run
+    self.collect_pages()
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 106, in collect_pages
+    for line in load_dump(self.dump):
+  File "/usr/lib/python3.11/bz2.py", line 176, in read1
+    return self._buffer.read1(size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/_compression.py", line 68, in readinto
+    data = self.read(len(byte_view))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/_compression.py", line 103, in read
+    data = self._decompressor.decompress(rawblock, size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
