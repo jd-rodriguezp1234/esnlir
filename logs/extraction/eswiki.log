@@ -1,20 +1,218 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
-/data/TESIS/nli-refactor/params/extraction/eswiki.json
-Separating pages into multiple files for parallelization
+Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=-1)]: Done   9 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=-1)]: Done  18 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=-1)]: Done  29 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=-1)]: Done  40 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=-1)]: Done  53 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1981491059486999s.) Setting batch_size=2.
+[Parallel(n_jobs=-1)]: Done  66 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=-1)]: Done  81 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.050736188888549805s.) Setting batch_size=4.
+[Parallel(n_jobs=-1)]: Done  99 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=-1)]: Done 132 tasks      | elapsed:    4.2s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.15274405479431152s.) Setting batch_size=8.
+[Parallel(n_jobs=-1)]: Done 168 tasks      | elapsed:    4.5s
+[Parallel(n_jobs=-1)]: Done 244 tasks      | elapsed:    4.7s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1789548397064209s.) Setting batch_size=16.
+[Parallel(n_jobs=-1)]: Done 352 tasks      | elapsed:    5.0s
+[Parallel(n_jobs=-1)]: Done 520 tasks      | elapsed:    5.4s
+[Parallel(n_jobs=-1)]: Done 832 tasks      | elapsed:    6.1s
+[Parallel(n_jobs=-1)]: Done 1200 tasks      | elapsed:    6.4s
+[Parallel(n_jobs=-1)]: Done 1568 tasks      | elapsed:    6.7s
+[Parallel(n_jobs=-1)]: Done 1968 tasks      | elapsed:    7.6s
+[Parallel(n_jobs=-1)]: Done 2368 tasks      | elapsed:    8.6s
+[Parallel(n_jobs=-1)]: Done 2800 tasks      | elapsed:    9.1s
+[Parallel(n_jobs=-1)]: Done 3232 tasks      | elapsed:   10.0s
+[Parallel(n_jobs=-1)]: Done 3696 tasks      | elapsed:   10.7s
+[Parallel(n_jobs=-1)]: Done 4160 tasks      | elapsed:   11.5s
+[Parallel(n_jobs=-1)]: Done 4656 tasks      | elapsed:   12.0s
+[Parallel(n_jobs=-1)]: Done 5152 tasks      | elapsed:   12.8s
+[Parallel(n_jobs=-1)]: Done 5680 tasks      | elapsed:   13.5s
+[Parallel(n_jobs=-1)]: Done 6208 tasks      | elapsed:   14.5s
+[Parallel(n_jobs=-1)]: Done 6768 tasks      | elapsed:   14.9s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1943992280429807s.) Setting batch_size=32.
+[Parallel(n_jobs=-1)]: Done 7328 tasks      | elapsed:   15.9s
+[Parallel(n_jobs=-1)]: Done 8384 tasks      | elapsed:   16.9s
+[Parallel(n_jobs=-1)]: Done 9568 tasks      | elapsed:   17.7s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1999667650523807s.) Setting batch_size=64.
+[Parallel(n_jobs=-1)]: Done 10816 tasks      | elapsed:   18.8s
+[Parallel(n_jobs=-1)]: Batch computation too slow (2.0078842052726933s.) Setting batch_size=12.
+[Parallel(n_jobs=-1)]: Done 13088 tasks      | elapsed:   20.7s
+[Parallel(n_jobs=-1)]: Done 15088 tasks      | elapsed:   21.6s
+[Parallel(n_jobs=-1)]: Done 15736 tasks      | elapsed:   22.1s
+[Parallel(n_jobs=-1)]: Done 16252 tasks      | elapsed:   22.5s
+[Parallel(n_jobs=-1)]: Done 16768 tasks      | elapsed:   23.0s
+[Parallel(n_jobs=-1)]: Done 17308 tasks      | elapsed:   23.6s
+[Parallel(n_jobs=-1)]: Done 17848 tasks      | elapsed:   24.2s
+[Parallel(n_jobs=-1)]: Done 18412 tasks      | elapsed:   24.6s
+[Parallel(n_jobs=-1)]: Done 18976 tasks      | elapsed:   25.1s
+[Parallel(n_jobs=-1)]: Done 19564 tasks      | elapsed:   25.7s
+[Parallel(n_jobs=-1)]: Done 20152 tasks      | elapsed:   26.4s
+[Parallel(n_jobs=-1)]: Done 20764 tasks      | elapsed:   27.0s
+[Parallel(n_jobs=-1)]: Done 21376 tasks      | elapsed:   27.6s
+[Parallel(n_jobs=-1)]: Done 22012 tasks      | elapsed:   28.1s
+[Parallel(n_jobs=-1)]: Done 22648 tasks      | elapsed:   28.8s
+[Parallel(n_jobs=-1)]: Done 23308 tasks      | elapsed:   29.6s
+[Parallel(n_jobs=-1)]: Done 23968 tasks      | elapsed:   30.4s
+[Parallel(n_jobs=-1)]: Done 24652 tasks      | elapsed:   31.1s
+[Parallel(n_jobs=-1)]: Done 25336 tasks      | elapsed:   31.8s
+[Parallel(n_jobs=-1)]: Done 26044 tasks      | elapsed:   32.2s
+[Parallel(n_jobs=-1)]: Done 26752 tasks      | elapsed:   32.9s
+[Parallel(n_jobs=-1)]: Done 27484 tasks      | elapsed:   33.6s
+[Parallel(n_jobs=-1)]: Done 28216 tasks      | elapsed:   34.3s
+[Parallel(n_jobs=-1)]: Done 28972 tasks      | elapsed:   34.8s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1894693841299936s.) Setting batch_size=24.
+[Parallel(n_jobs=-1)]: Done 29728 tasks      | elapsed:   35.4s
+[Parallel(n_jobs=-1)]: Done 31096 tasks      | elapsed:   36.6s
+[Parallel(n_jobs=-1)]: Done 32656 tasks      | elapsed:   38.2s
+[Parallel(n_jobs=-1)]: Done 34264 tasks      | elapsed:   39.5s
+[Parallel(n_jobs=-1)]: Done 35872 tasks      | elapsed:   40.7s
+[Parallel(n_jobs=-1)]: Done 37528 tasks      | elapsed:   42.0s
+[Parallel(n_jobs=-1)]: Done 39184 tasks      | elapsed:   43.4s
+[Parallel(n_jobs=-1)]: Done 40888 tasks      | elapsed:   44.3s
+[Parallel(n_jobs=-1)]: Done 42592 tasks      | elapsed:   45.7s
+[Parallel(n_jobs=-1)]: Done 44344 tasks      | elapsed:   47.3s
+[Parallel(n_jobs=-1)]: Done 46096 tasks      | elapsed:   48.6s
+[Parallel(n_jobs=-1)]: Done 47896 tasks      | elapsed:   49.8s
+[Parallel(n_jobs=-1)]: Done 49696 tasks      | elapsed:   51.2s
+[Parallel(n_jobs=-1)]: Done 51544 tasks      | elapsed:   52.5s
+[Parallel(n_jobs=-1)]: Done 53392 tasks      | elapsed:   53.8s
+[Parallel(n_jobs=-1)]: Done 55288 tasks      | elapsed:   54.9s
+[Parallel(n_jobs=-1)]: Done 57184 tasks      | elapsed:   56.3s
+[Parallel(n_jobs=-1)]: Done 59128 tasks      | elapsed:   57.5s
+[Parallel(n_jobs=-1)]: Done 61072 tasks      | elapsed:   59.1s
+[Parallel(n_jobs=-1)]: Done 63064 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=-1)]: Done 65056 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=-1)]: Done 67096 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=-1)]: Done 69136 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=-1)]: Done 71224 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=-1)]: Done 73312 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=-1)]: Done 75448 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=-1)]: Done 77584 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 79768 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 81952 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 84184 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 86416 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 88696 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done 90976 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done 93304 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done 95632 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done 98008 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done 100384 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 102808 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 105232 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 107704 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 110176 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 112696 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=-1)]: Done 115216 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=-1)]: Done 117784 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=-1)]: Done 120352 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=-1)]: Done 122968 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=-1)]: Done 125584 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 128248 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 130912 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 133624 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 136336 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 139096 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=-1)]: Done 141856 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=-1)]: Done 144664 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=-1)]: Done 147472 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=-1)]: Done 150328 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 153184 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 156088 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 158992 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 161944 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 164896 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done 167896 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done 170896 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done 173944 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done 176992 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done 180088 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done 183184 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done 186328 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done 189472 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done 192664 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=-1)]: Done 195856 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=-1)]: Done 199096 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.1972981993707573s.) Setting batch_size=48.
+[Parallel(n_jobs=-1)]: Done 203488 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=-1)]: Done 210064 tasks      | elapsed:  2.2min
+[Parallel(n_jobs=-1)]: Done 216640 tasks      | elapsed:  2.2min
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.187435856189837s.) Setting batch_size=96.
+[Parallel(n_jobs=-1)]: Done 225472 tasks      | elapsed:  2.3min
+[Parallel(n_jobs=-1)]: Done 238816 tasks      | elapsed:  2.4min
+[Parallel(n_jobs=-1)]: Done 252352 tasks      | elapsed:  2.4min
+[Parallel(n_jobs=-1)]: Done 265888 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=-1)]: Done 279616 tasks      | elapsed:  2.6min
+[Parallel(n_jobs=-1)]: Done 293344 tasks      | elapsed:  2.6min
+[Parallel(n_jobs=-1)]: Done 307264 tasks      | elapsed:  2.7min
+[Parallel(n_jobs=-1)]: Done 321184 tasks      | elapsed:  2.8min
+[Parallel(n_jobs=-1)]: Done 335296 tasks      | elapsed:  2.9min
 Traceback (most recent call last):
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 31, in <module>
-    article_collector.run()
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 272, in run
-    self.collect_pages()
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 106, in collect_pages
-    for line in load_dump(self.dump):
-  File "/usr/lib/python3.11/bz2.py", line 176, in read1
-    return self._buffer.read1(size)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/_compression.py", line 68, in readinto
-    data = self.read(len(byte_view))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/_compression.py", line 103, in read
-    data = self._decompressor.decompress(rawblock, size)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1595, in _get_outputs
+    yield from self._retrieve()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1713, in _retrieve
+    with self._lock:
 KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 108, in <module>
+    file_paths = article_collector.run()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 204, in run
+    self.extract_article_texts()
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 178, in extract_article_texts
+    Parallel(n_jobs=-1, verbose=10)(
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1952, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1648, in _get_outputs
+    self._abort()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1559, in _abort
+    backend.abort_everything(ensure_ready=ensure_ready)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/_parallel_backends.py", line 632, in abort_everything
+    self._workers.terminate(kill_workers=True)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/executor.py", line 75, in terminate
+    self.shutdown(kill_workers=kill_workers)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py", line 1303, in shutdown
+    executor_manager_thread.join()
+  File "/usr/lib/python3.11/threading.py", line 1112, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib/python3.11/threading.py", line 1132, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in atexit callback: <bound method finalize._exitfunc of <class 'weakref.finalize'>>
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/weakref.py", line 666, in _exitfunc
+    f()
+  File "/usr/lib/python3.11/weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/torch/library.py", line 290, in _del_library
+    handle.destroy()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/torch/_library/utils.py", line 30, in destroy
+    self._on_destroy()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/torch/_library/abstract_impl.py", line 67, in deregister_fake_class
+    self.lib._destroy()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/torch/library.py", line 262, in _destroy
+    self.m.reset()
+KeyboardInterrupt: 
+Exception ignored in atexit callback: <function _exit_function at 0x7cfd08d5f7e0>
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/multiprocessing/util.py", line 357, in _exit_function
+    p.join()
+  File "/usr/lib/python3.11/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/backend/popen_loky_posix.py", line 79, in wait
+    return self.poll(os.WNOHANG if timeout == 0.0 else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/backend/popen_loky_posix.py", line 58, in poll
+    pid, sts = os.waitpid(self.pid, flag)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: 

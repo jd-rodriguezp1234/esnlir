@@ -16,12 +16,13 @@ from tqdm import tqdm
 from auto_nli.extraction.config import NEUTRAL_PAIRS_PER_SENTENCE
 
 class PairExtactor:
-    def __init__(self, connectors, text_data, n_neighbors, strategies, ratio_neutral):
+    def __init__(self, connectors, text_data, n_neighbors, strategies, ratio_neutral, save_folder):
         self.connectors = connectors
         self.text_data = text_data
         self.n_neighbors = n_neighbors
         self.strategies = strategies
         self.ratio_neutral = ratio_neutral
+        self.save_folder = save_folder
 
     def list_used_positions(self, entailments: List[Dict[str, Any]]):
         """Finds entailment used position of sentences"""
@@ -336,26 +337,6 @@ class PairExtactor:
             entailment["sentence_2"] = self.normalize_sentence(entailment["sentence_2"])
 
         return entailments
-    
-    def check_sentence_completeness(self, sentence):
-        has_subject = False
-        has_predicate = False
-        for token in self.sentence_parser(sentence):
-            if token.pos_ in self.subject_tags:
-                has_subject = True
-            elif token.pos_ in self.predicate_tags:
-                has_predicate = True
-            
-            if has_subject and has_predicate:
-                return True
-        return False
-
-    def check_pair_completeness(self, pair):
-        has_complete_sentences = (
-            self.check_sentence_completeness(pair["sentence_1"])
-            and self.check_sentence_completeness(pair["sentence_2"])
-        )
-        return has_complete_sentences
 
     def extract_entailments(self):
         """Finds sentence entailments in text and saves them to disk"""
@@ -363,4 +344,6 @@ class PairExtactor:
         entailments = self.find_entailments(
             paragraphs
         )
-        return entailments
+        if len(entailments) > 0:
+            saving_path = os.path.join(self.save_folder, f"{self.text_data['id']}.npy")
+            np.save(saving_path, entailments)

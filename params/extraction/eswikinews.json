@@ -6,7 +6,7 @@
     "strategies": ["first_rand", "second_rand", "both_entailed", "both_random"],
     "max_articles": -1,
     "ratio_neutral": 1.0,
-    "sentence_parser": "es_dep_news_trf",
+    "sentence_parser": "es_core_news_lg",
     "subject_tags": ["NOUN","PRON", "PROPN"],
     "predicate_tags":["AUX", "VERB"],
     "random_seed": 42,
