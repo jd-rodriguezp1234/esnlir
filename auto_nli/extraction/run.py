@@ -33,7 +33,7 @@ def start_sentence_parser(sentence_parser_id):
 
 def check_sentences_completeness(sentences, sentence_parser, subject_tags, predicate_tags):
     sentence_statuses = []
-    for doc in sentence_parser.pipe(sentences, n_process=-1, batch_size=1000):
+    for doc in sentence_parser.pipe(sentences, n_process=-1, batch_size=len(sentences)):
         sentence_statuses.append(
             any([token.pos_ in subject_tags for token in doc])
             and any([token.pos_ in predicate_tags for token in doc])
@@ -62,7 +62,6 @@ def find_chunk_complete_sentences(file_chunk, sentence_parser, subject_tags, pre
     for ix, example in enumerate(examples):
         if first_sentences_status[ix] and second_sentences_status[ix]:
             valid_examples.append(example)
-    print(len(valid_examples))
     return valid_examples
 
 def select_complete_sentences(output_file, file_paths, sentence_parser, subject_tags, predicate_tags):
