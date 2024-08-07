@@ -16,24 +16,14 @@ from tqdm import tqdm
 from auto_nli.extraction.config import NEUTRAL_PAIRS_PER_SENTENCE
 
 class PairExtactor:
-    def __init__(self, connectors, file_path, text_data, n_neighbors, strategies, ratio_neutral, sentence_parser, subject_tags, predicate_tags):
+    def __init__(self, connectors, file_path, text_data, n_neighbors, strategies, ratio_neutral):
         self.connectors = connectors
         self.file_path = file_path
         self.text_data = text_data
         self.n_neighbors = n_neighbors
         self.strategies = strategies
         self.ratio_neutral = ratio_neutral
-        
-        
-        self.sentence_parser = sentence_parser
-        self.subject_tags = subject_tags
-        self.predicate_tags = predicate_tags
 
-        self.remove_incomplete_sentences = (
-            (len(subject_tags) > 0)
-            and (len(predicate_tags) > 0)
-        )
-    
     def list_used_positions(self, entailments: List[Dict[str, Any]]):
         """Finds entailment used position of sentences"""
         # Set search is O(1)
@@ -374,15 +364,7 @@ class PairExtactor:
         entailments = self.find_entailments(
             paragraphs
         )
-        if self.remove_incomplete_sentences:
-            entailments = [
-                entailment for entailment in entailments
-                if self.check_pair_completeness(entailment)
-            ]
-        gc.collect()
-        if len(entailments) == 0:
-            return
         os.remove(self.file_path)
-        if len(entailments) == 0:
-            return
-        np.save(self.file_path, entailments)
+        gc.collect()
+        if len(entailments) > 0:
+            np.save(self.file_path, entailments)
