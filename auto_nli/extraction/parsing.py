@@ -29,6 +29,8 @@ import time
 
 from auto_nli.extraction.config import acceptedNamespaces, DEC_POINT_PATTERN, DEC_REPLACEMENT
 
+DEC_POINT_PATTERN_RE = re.compile(DEC_POINT_PATTERN)
+
 # ----------------------------------------------------------------------
 
 # match tail after wikilink
@@ -969,8 +971,8 @@ class Extractor():
     
     def deperioodify_numbers(self, sentence: str) -> str:
         """Replaces period in numbers with temporal period string"""
-        while re.search(DEC_POINT_PATTERN, sentence):
-            number_dec_match = re.search(DEC_POINT_PATTERN, sentence)[0]
+        while DEC_POINT_PATTERN_RE.search(sentence):
+            number_dec_match = DEC_POINT_PATTERN_RE.search(sentence)[0]
             number_dec_match_no_period = number_dec_match.replace(".", DEC_REPLACEMENT)
             sentence = sentence.replace(number_dec_match, number_dec_match_no_period)
         return sentence

@@ -16,9 +16,8 @@ from tqdm import tqdm
 from auto_nli.extraction.config import NEUTRAL_PAIRS_PER_SENTENCE
 
 class PairExtactor:
-    def __init__(self, connectors, file_path, text_data, n_neighbors, strategies, ratio_neutral):
+    def __init__(self, connectors, text_data, n_neighbors, strategies, ratio_neutral):
         self.connectors = connectors
-        self.file_path = file_path
         self.text_data = text_data
         self.n_neighbors = n_neighbors
         self.strategies = strategies
@@ -364,7 +363,4 @@ class PairExtactor:
         entailments = self.find_entailments(
             paragraphs
         )
-        os.remove(self.file_path)
-        gc.collect()
-        if len(entailments) > 0:
-            np.save(self.file_path, entailments)
+        return entailments

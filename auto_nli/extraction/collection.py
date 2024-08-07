@@ -139,17 +139,7 @@ class Collector:
                 colon = title.find(':')
                 if (colon < 0 or (title[:colon] in acceptedNamespaces) and id != last_id and
                         not redirect and not title.startswith(self.templateNamespace)):
-                    file_path = os.path.join(self.collection_folder, f"{id}.npy")
-                    self.file_paths.append(file_path)
-                    np.save(
-                        file_path,
-                        {
-                            "id": id,
-                            "revid": revid,
-                            "title": title,
-                            "page": page
-                        }
-                    )
+                    yield (id, revid, title, page)
                     last_id = id
                     article_count += 1
                     if (self.max_articles > 0) and article_count == self.max_articles:
@@ -160,15 +150,21 @@ class Collector:
                 inText = False
                 redirect = False
 
-    def extract_page_text(self, file_path: str):
-        """Extracts text from single page"""
-        file_data = np.load(file_path, allow_pickle=True).tolist()
-        id = file_data["id"]
-        revid = file_data["revid"]
-        urlbase = self.urlbase
-        title = file_data["title"]
-        page = file_data["page"]        
-        extractor = Extractor(id, revid, urlbase, title, page, self.min_sentence_length)
+    @staticmethod
+    def extract_page_text(
+        id,
+        revid,
+        title,
+        page,
+        urlbase,
+        min_sentence_length,
+        connectors,
+        n_neighbors,
+        strategies,
+        ratio_neutral
+    ):
+        """Extracts text from single page"""       
+        extractor = Extractor(id, revid, urlbase, title, page, min_sentence_length)
         page_data = {
             "id": id,
             "revid": revid,
@@ -177,29 +173,28 @@ class Collector:
             "text": extractor.extract()
         }
         PairExtactor(
-            self.connectors,
-            file_path,
+            connectors,
             page_data,
-            self.n_neighbors,
-            self.strategies,
-            self.ratio_neutral
+            n_neighbors,
+            strategies,
+            ratio_neutral
         ).extract_entailments()
-        gc.collect()
-
-
-    def extract_chunk_article_texts(self, chunk: list[str]):
-        for file_path in chunk:
-            self.extract_page_text(
-                file_path
-            )
 
     def extract_article_texts(self):
-        article_chunks = np.array_split(np.array(self.file_paths), CPU_COUNT)
-        Parallel(n_jobs=CPU_COUNT, verbose=10)(
-            delayed(self.extract_chunk_article_texts)(
-                chunk
+        Parallel(n_jobs=-1, verbose=10)(
+            delayed(self.extract_page_text)(
+                id,
+                revid,
+                title,
+                page,
+                self.urlbase,
+                self.min_sentence_length,
+                self.connectors,
+                self.n_neighbors,
+                self.strategies,
+                self.ratio_neutral
             )
-            for chunk in article_chunks
+            for id, revid, title, page  in self.collect_pages()
         )
 
     def check_sentence_completeness(self, sentence):
@@ -274,5 +269,5 @@ class Collector:
         self.extract_article_texts()
         self.update_file_paths()
         print("Extracting pairs with complete sentences")
-        self.select_complete_sentences()
-        print(f"FINISHED EXTRACTING EXAMPLES TO: {self.output_file}")
+        #self.select_complete_sentences()
+        #print(f"FINISHED EXTRACTING EXAMPLES TO: {self.output_file}")

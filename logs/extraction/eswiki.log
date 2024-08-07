@@ -1,8 +1,9 @@
+Starting premise-hypotheses pair collection
 /data/TESIS/nli-refactor/params/extraction/eswiki.json
 Separating pages into multiple files for parallelization
 Traceback (most recent call last):
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 30, in <module>
-    
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 31, in <module>
+    article_collector.run()
   File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 272, in run
     self.collect_pages()
   File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 106, in collect_pages
