@@ -44,6 +44,7 @@ def find_chunk_complete_sentences(file_chunk, sentence_parser, subject_tags, pre
     first_sentences = []
     second_sentences = []
     examples = []
+    file_ids = []
     for file in file_chunk:
         file_pairs = np.load(file, allow_pickle=True)
         os.remove(file)
@@ -54,6 +55,7 @@ def find_chunk_complete_sentences(file_chunk, sentence_parser, subject_tags, pre
         second_sentences.extend([
             example["sentence_2"] for example in file_pairs
         ])
+        file_ids.extend([file for _ in range(len(file_pairs))])
     if sentence_parser is None:
         return examples
     first_sentences_status = check_sentences_completeness(first_sentences, sentence_parser, subject_tags, predicate_tags)
@@ -61,6 +63,7 @@ def find_chunk_complete_sentences(file_chunk, sentence_parser, subject_tags, pre
     valid_examples = []
     for ix, example in enumerate(examples):
         if first_sentences_status[ix] and second_sentences_status[ix]:
+            example["id"] = file_ids[ix].split("/")[-1].replace(".npy", "")
             valid_examples.append(example)
     return valid_examples
 
