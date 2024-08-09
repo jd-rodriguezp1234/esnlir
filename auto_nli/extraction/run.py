@@ -69,7 +69,10 @@ def find_chunk_complete_sentences(file_chunk, sentence_parser, subject_tags, pre
 
 def select_complete_sentences(output_file, file_paths, sentence_parser, subject_tags, predicate_tags):
     step = len(file_paths)//CPU_COUNT
-    file_paths_chunks = [file_paths[i:i + step] for i in range(0, len(file_paths), step)]
+    if (step > len(file_paths)) or (step == 0):
+        file_paths_chunks = [file_paths]
+    else:
+        file_paths_chunks = [file_paths[i:i + step] for i in range(0, len(file_paths), step)]
     with open(output_file, "w") as f:
         for file_chunk in tqdm(file_paths_chunks):
             valid_examples = find_chunk_complete_sentences(
