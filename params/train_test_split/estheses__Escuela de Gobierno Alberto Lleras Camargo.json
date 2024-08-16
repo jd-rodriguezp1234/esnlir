@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/estheses__Escuela de Gobierno Alberto Lleras Camargo/estheses__Escuela de Gobierno Alberto Lleras Camargo.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/estheses__Escuela de Gobierno Alberto Lleras Camargo/",
+    "train_balanced": true,
+    "test_size": 50,
+    "val_size": 0.5,
+    "random_seed": 42
+}

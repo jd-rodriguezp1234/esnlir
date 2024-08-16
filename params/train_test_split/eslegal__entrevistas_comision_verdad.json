@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/eslegal__entrevistas_comision_verdad/eslegal__entrevistas_comision_verdad.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/eslegal__entrevistas_comision_verdad/",
+    "train_balanced": true,
+    "test_size": 30,
+    "val_size": 0.5,
+    "random_seed": 42
+}
