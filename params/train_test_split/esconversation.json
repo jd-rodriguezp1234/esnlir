@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/esconversation/esconversation.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/esconversation/",
+    "train_balanced": true,
+    "test_size": 1,
+    "val_size": 0.5,
+    "random_seed": 42
+}
