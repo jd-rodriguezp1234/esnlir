@@ -1,0 +1,20 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 16 concurrent workers.
+Starting premise-hypotheses pair collection
+Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=-1)]: Done   9 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=-1)]: Done  18 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=-1)]: Done  29 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=-1)]: Done  40 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=-1)]: Done  53 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=-1)]: Done  66 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.17168477194502396s.) Setting batch_size=2.
+[Parallel(n_jobs=-1)]: Done  81 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=-1)]: Done  96 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=-1)]: Done 114 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=-1)]: Batch computation too fast (0.03319668769836426s.) Setting batch_size=4.
+[Parallel(n_jobs=-1)]: Done 148 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=-1)]: Done 164 out of 245 | elapsed:    3.8s remaining:    1.9s
+[Parallel(n_jobs=-1)]: Done 245 out of 245 | elapsed:    3.9s finished
+Extracting complete sentences only
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  2.34it/s]100%|██████████| 1/1 [00:00<00:00,  2.34it/s]
+WHOLE PROCESS DURATION: 6.562477350234985
