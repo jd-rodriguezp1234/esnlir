@@ -1,0 +1,21 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
+Starting premise-hypotheses pair collection
+Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.16622754471977008s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.00975799560546875s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done  90 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done 120 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done 144 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done 148 out of 179 | elapsed:    3.8s remaining:    0.8s
+[Parallel(n_jobs=16)]: Done 166 out of 179 | elapsed:    3.8s remaining:    0.3s
+[Parallel(n_jobs=16)]: Done 179 out of 179 | elapsed:    4.1s finished
+Extracting complete sentences only
+Writing sentences to {output_file}
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:00<00:07,  2.38it/s] 10%|█         | 2/20 [00:00<00:07,  2.32it/s] 15%|█▌        | 3/20 [00:01<00:07,  2.41it/s] 20%|██        | 4/20 [00:01<00:06,  2.47it/s] 25%|██▌       | 5/20 [00:02<00:05,  2.58it/s] 30%|███       | 6/20 [00:02<00:05,  2.65it/s] 35%|███▌      | 7/20 [00:02<00:05,  2.38it/s] 40%|████      | 8/20 [00:03<00:04,  2.50it/s] 45%|████▌     | 9/20 [00:03<00:04,  2.57it/s] 50%|█████     | 10/20 [00:04<00:04,  2.48it/s] 55%|█████▌    | 11/20 [00:04<00:03,  2.49it/s] 60%|██████    | 12/20 [00:04<00:03,  2.56it/s] 65%|██████▌   | 13/20 [00:05<00:02,  2.58it/s] 70%|███████   | 14/20 [00:05<00:02,  2.62it/s] 75%|███████▌  | 15/20 [00:05<00:01,  2.66it/s] 80%|████████  | 16/20 [00:06<00:01,  2.66it/s] 85%|████████▌ | 17/20 [00:06<00:01,  2.65it/s] 90%|█████████ | 18/20 [00:07<00:00,  2.66it/s] 95%|█████████▌| 19/20 [00:07<00:00,  2.72it/s]100%|██████████| 20/20 [00:07<00:00,  2.70it/s]100%|██████████| 20/20 [00:07<00:00,  2.58it/s]
+WHOLE PROCESS DURATION: 13.18280291557312
