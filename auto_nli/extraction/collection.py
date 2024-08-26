@@ -158,7 +158,6 @@ class Collector:
         save_folder
     ):
         """Extracts text from single page"""
-        gc.collect()
         extractor = Extractor(id, revid, urlbase, title, page, min_sentence_length)
         page_data = {
             "id": id,
@@ -177,7 +176,7 @@ class Collector:
         ).extract_entailments()
 
     def extract_article_texts(self):
-        Parallel(n_jobs=-1, verbose=10)(
+        Parallel(n_jobs=CPU_COUNT, verbose=10)(
             delayed(self.extract_page_text)(
                 id,
                 revid,

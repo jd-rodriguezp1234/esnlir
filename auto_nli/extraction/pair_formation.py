@@ -9,7 +9,6 @@ import numpy as np
 from typing import List, Dict, Any, Tuple
 from auto_nli.extraction.utils import load_json
 from unidecode import unidecode
-from joblib import Parallel, delayed
 
 from tqdm import tqdm
 
