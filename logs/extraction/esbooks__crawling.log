@@ -1,13 +1,88 @@
 [Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
-[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    4.2s
-[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    4.6s
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    4.5s
 [Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    4.8s
-[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    5.2s
-[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    5.6s
-[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    5.9s
-[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    6.3s
-[Parallel(n_jobs=16)]: Done  96 tasks      | elapsed:    6.6s
-[Parallel(n_jobs=16)]: Done 113 tasks      | elapsed:    7.0s
-[Parallel(n_jobs=16)]: Done 130 tasks      | elapsed:    7.6s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    5.0s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    5.5s
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    5.8s
+[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    6.2s
+[Parallel(n_jobs=16)]: Done  96 tasks      | elapsed:    6.5s
+[Parallel(n_jobs=16)]: Done 113 tasks      | elapsed:    6.8s
+[Parallel(n_jobs=16)]: Done 130 tasks      | elapsed:    7.4s
+[Parallel(n_jobs=16)]: Done 149 tasks      | elapsed:    7.9s
+[Parallel(n_jobs=16)]: Done 168 tasks      | elapsed:    8.6s
+[Parallel(n_jobs=16)]: Done 189 tasks      | elapsed:    9.2s
+[Parallel(n_jobs=16)]: Done 210 tasks      | elapsed:    9.8s
+[Parallel(n_jobs=16)]: Done 233 tasks      | elapsed:   10.2s
+[Parallel(n_jobs=16)]: Done 256 tasks      | elapsed:   11.0s
+[Parallel(n_jobs=16)]: Done 281 tasks      | elapsed:   11.5s
+[Parallel(n_jobs=16)]: Done 306 tasks      | elapsed:   12.3s
+[Parallel(n_jobs=16)]: Done 333 tasks      | elapsed:   12.9s
+[Parallel(n_jobs=16)]: Done 360 tasks      | elapsed:   13.6s
+[Parallel(n_jobs=16)]: Done 389 tasks      | elapsed:   14.5s
+[Parallel(n_jobs=16)]: Done 418 tasks      | elapsed:   15.3s
+[Parallel(n_jobs=16)]: Done 449 tasks      | elapsed:   16.2s
+[Parallel(n_jobs=16)]: Done 480 tasks      | elapsed:   17.0s
+[Parallel(n_jobs=16)]: Done 513 tasks      | elapsed:   17.9s
+[Parallel(n_jobs=16)]: Done 546 tasks      | elapsed:   18.7s
+[Parallel(n_jobs=16)]: Done 581 tasks      | elapsed:   19.6s
+[Parallel(n_jobs=16)]: Done 616 tasks      | elapsed:   20.6s
+[Parallel(n_jobs=16)]: Done 653 tasks      | elapsed:   21.5s
+[Parallel(n_jobs=16)]: Done 690 tasks      | elapsed:   22.5s
+[Parallel(n_jobs=16)]: Done 729 tasks      | elapsed:   23.5s
+[Parallel(n_jobs=16)]: Done 768 tasks      | elapsed:   24.4s
+[Parallel(n_jobs=16)]: Done 809 tasks      | elapsed:   25.4s
+[Parallel(n_jobs=16)]: Done 850 tasks      | elapsed:   26.6s
+[Parallel(n_jobs=16)]: Done 893 tasks      | elapsed:   27.8s
+Traceback (most recent call last):
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1595, in _get_outputs
+    yield from self._retrieve()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1707, in _retrieve
+    time.sleep(0.01)
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 40, in <module>
+    file_paths = article_collector.run()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 205, in run
+    self.extract_article_texts()
+  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 179, in extract_article_texts
+    Parallel(n_jobs=CPU_COUNT, verbose=10)(
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1952, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1648, in _get_outputs
+    self._abort()
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/parallel.py", line 1559, in _abort
+    backend.abort_everything(ensure_ready=ensure_ready)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/_parallel_backends.py", line 632, in abort_everything
+    self._workers.terminate(kill_workers=True)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/executor.py", line 75, in terminate
+    self.shutdown(kill_workers=kill_workers)
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py", line 1303, in shutdown
+    executor_manager_thread.join()
+  File "/usr/lib/python3.11/threading.py", line 1112, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib/python3.11/threading.py", line 1132, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in atexit callback: <function _exit_function at 0x71662c99c720>
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/multiprocessing/util.py", line 357, in _exit_function
+    p.join()
+  File "/usr/lib/python3.11/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/backend/popen_loky_posix.py", line 79, in wait
+    return self.poll(os.WNOHANG if timeout == 0.0 else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/joblib/externals/loky/backend/popen_loky_posix.py", line 58, in poll
+    pid, sts = os.waitpid(self.pid, flag)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: 
