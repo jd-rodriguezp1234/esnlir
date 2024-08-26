@@ -5,6 +5,7 @@ from copy import deepcopy
 from tqdm import tqdm
 import numpy as np
 from joblib import Parallel, delayed
+from auto_nli.extraction.config import SPACY_BATCH_SIZE, CPU_COUNT
 
 class ExampleSelector:
     def __init__(self, sentence_parser_id: str, subject_tags: list[str], predicate_tags: list[str]):
@@ -25,61 +26,56 @@ class ExampleSelector:
                 self.sentence_parser = None
                 print("Invalid sentence parser, using all sentences")
 
-    def check_sentence_completeness(self, sentence):
-        has_subject = False
-        has_predicate = False
-        for token in list(self.sentence_parser(sentence)):
-            if token.pos_ in self.subject_tags:
-                has_subject = True
-            elif token.pos_ in self.predicate_tags:
-                has_predicate = True
-            
-            if has_subject and has_predicate:
-                return True
-        return False
-    
-    def check_sentences_completeness(self, sentences):
-        return [
-            self.check_sentence_completeness(sentence)
-            for sentence in sentences
-        ]
+    def check_sentences_completeness(self, sentences, sentence_parser):
+        sentence_statuses = []
+        batch_size = min(len(sentences), SPACY_BATCH_SIZE)
+        for doc in sentence_parser.pipe(sentences, n_process=-1, batch_size=batch_size):
+            sentence_statuses.append(
+                any([token.pos_ in self.subject_tags for token in doc])
+                and any([token.pos_ in self.predicate_tags for token in doc])
+            )
+        return sentence_statuses
 
-    def find_complete_sentences(self, file):
+    def find_chunk_complete_sentences(self, file_chunk, sentence_parser):
         first_sentences = []
         second_sentences = []
         examples = []
         file_ids = []
-
-        file_pairs = np.load(file, allow_pickle=True)
-        os.remove(file)
-        examples.extend(file_pairs)
-        first_sentences.extend([
-            example["sentence_1"] for example in file_pairs
-        ])
-        second_sentences.extend([
-            example["sentence_2"] for example in file_pairs
-        ])
-        file_ids.extend([file for _ in range(len(file_pairs))])
-        if self.sentence_parser is None:
+        for file in file_chunk:
+            file_pairs = np.load(file, allow_pickle=True)
+            os.remove(file)
+            examples.extend(file_pairs)
+            first_sentences.extend([
+                example["sentence_1"] for example in file_pairs
+            ])
+            second_sentences.extend([
+                example["sentence_2"] for example in file_pairs
+            ])
+            file_ids.extend([file for _ in range(len(file_pairs))])
+        if sentence_parser is None:
             return examples
-        first_sentences_are_complete = self.check_sentences_completeness(first_sentences)
-        second_sentences_are_complete = self.check_sentences_completeness(second_sentences)
+        first_sentences_status = self.check_sentences_completeness(first_sentences, sentence_parser)
+        second_sentences_status = self.check_sentences_completeness(second_sentences, sentence_parser)
         valid_examples = []
         for ix, example in enumerate(examples):
-            if first_sentences_are_complete[ix] and second_sentences_are_complete[ix]:
+            if first_sentences_status[ix] and second_sentences_status[ix]:
                 example["id"] = file_ids[ix].split("/")[-1].replace(".npy", "")
                 valid_examples.append(example)
         return valid_examples
 
-    def run(self, file_paths: list[str], output_file: str):
+    def run(self,file_paths, output_file):
+        step = len(file_paths)//CPU_COUNT
+        if (step > len(file_paths)) or (step == 0):
+            file_paths_chunks = [file_paths]
+        else:
+            file_paths_chunks = [file_paths[i:i + step] for i in range(0, len(file_paths), step)]
         with open(output_file, "w") as f:
-            print("Selecting complete sentences")
-            file_examples = Parallel(n_jobs=1, verbose=10, return_as="generator")( # FIXME HAS TO BE LINEAR UNTIL SPACY FIXES CYTHON ERROR
-                delayed(self.find_complete_sentences)(file_path)
-                for file_path in file_paths
-            )
-            print(f"Writing examples to {output_file}")
-            for valid_examples in tqdm(file_examples):
+            print("Writing sentences to {output_file}")
+            for file_chunk in tqdm(file_paths_chunks):
+                valid_examples = self.find_chunk_complete_sentences(
+                    file_chunk,
+                    self.sentence_parser
+                )
                 for valid_example in valid_examples:
                     f.write(json.dumps(valid_example))
                     f.write("\n")

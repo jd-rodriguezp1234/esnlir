@@ -19,3 +19,6 @@ CPU_COUNT = os.cpu_count()
 # Default number of pairments for a sentence
 # If zero or less take all the sentences not in the same paragraph
 NEUTRAL_PAIRS_PER_SENTENCE = -1.0
+
+# Spacy batch size
+SPACY_BATCH_SIZE = 1000
