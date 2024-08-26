@@ -319,10 +319,10 @@ class PairExtactor:
         )
 
         # Downsample unused sentences to avoid memory leak
-        # Up to 10 times the number of entailed sentences
+        # Up to the same number of entailed sentences
         unused_sentences = random.sample(
             unused_sentences,
-            k=min(10*len(entailments), len(unused_sentences))
+            k=min(len(entailments), len(unused_sentences))
         )
 
         neutral_entailments = self.make_neutral_entailments(

@@ -3,6 +3,7 @@ import os
 import gc
 import re
 import json
+import itertools
 import warnings
 warnings.filterwarnings('ignore')
 warnings.simplefilter('ignore')
@@ -156,7 +157,8 @@ class Collector:
         ratio_neutral,
         save_folder
     ):
-        """Extracts text from single page"""       
+        """Extracts text from single page"""
+        gc.collect()
         extractor = Extractor(id, revid, urlbase, title, page, min_sentence_length)
         page_data = {
             "id": id,
