@@ -295,7 +295,11 @@ class PairExtactor:
                             )
                             if len(clean_sentence_2) == 0:
                                 continue
-                            for neighbor_index in range(sentence_pos - 1, min_neighbor_index, -1):
+                            neighbor_indexes = (
+                                [0] if sentence_pos == 1 else
+                                range(sentence_pos - 1, min_neighbor_index, -1)
+                            )
+                            for neighbor_index in neighbor_indexes:
                                 clean_sentence_1 = self.clean_sentence(paragraph[neighbor_index])
                                 if len(clean_sentence_1) == 0:
                                     continue

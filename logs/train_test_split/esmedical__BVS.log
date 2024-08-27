@@ -1,0 +1,36 @@
+Starting premise-hypotheses pair collection
+Loading pairs
+0it [00:00, ?it/s]87it [00:00, 136719.54it/s]
+Finding class count
+  0%|          | 0/87 [00:00<?, ?it/s]100%|██████████| 87/87 [00:00<00:00, 1762823.42it/s]
+  0%|          | 0/87 [00:00<?, ?it/s]100%|██████████| 87/87 [00:00<00:00, 1930711.37it/s]
+  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1398101.33it/s]
+  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1657426.58it/s]
+  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1787138.23it/s]
+Finding class count
+  0%|          | 0/12 [00:00<?, ?it/s]100%|██████████| 12/12 [00:00<00:00, 585251.72it/s]
+connector_type
+entailment     3
+reasoning      3
+contrasting    3
+Neutral        3
+Name: count, dtype: int64
+Traceback (most recent call last):
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/run.py", line 33, in <module>
+    train_test_splitter.run()
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 192, in run
+    X_train, X_test, X_val = self.pair_train_test_split(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 120, in pair_train_test_split
+    train_inds, test_val_inds = next(
+                                ^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1843, in split
+    for train, test in self._iter_indices(X, y, groups):
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2094, in _iter_indices
+    for group_train, group_test in super()._iter_indices(X=classes):
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1849, in _iter_indices
+    n_train, n_test = _validate_shuffle_split(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2355, in _validate_shuffle_split
+    raise ValueError(
+ValueError: test_size=1 should be either positive and smaller than the number of samples 1 or a float in the (0, 1) range
