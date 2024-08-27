@@ -1,36 +1,122 @@
 Starting premise-hypotheses pair collection
 Loading pairs
-0it [00:00, ?it/s]87it [00:00, 136719.54it/s]
+
+0it [00:00, ?it/s]
+776it [00:00, 241560.03it/s]
 Finding class count
-  0%|          | 0/87 [00:00<?, ?it/s]100%|██████████| 87/87 [00:00<00:00, 1762823.42it/s]
-  0%|          | 0/87 [00:00<?, ?it/s]100%|██████████| 87/87 [00:00<00:00, 1930711.37it/s]
-  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1398101.33it/s]
-  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1657426.58it/s]
-  0%|          | 0/49 [00:00<?, ?it/s]100%|██████████| 49/49 [00:00<00:00, 1787138.23it/s]
+
+  0%|          | 0/776 [00:00<?, ?it/s]
+100%|██████████| 776/776 [00:00<00:00, 4254614.25it/s]
+
+  0%|          | 0/776 [00:00<?, ?it/s]
+100%|██████████| 776/776 [00:00<00:00, 4643052.64it/s]
+
+  0%|          | 0/33 [00:00<?, ?it/s]
+100%|██████████| 33/33 [00:00<00:00, 1412367.67it/s]
+
+  0%|          | 0/33 [00:00<?, ?it/s]
+100%|██████████| 33/33 [00:00<00:00, 1590942.90it/s]
+
+  0%|          | 0/33 [00:00<?, ?it/s]
+100%|██████████| 33/33 [00:00<00:00, 1752051.04it/s]
 Finding class count
-  0%|          | 0/12 [00:00<?, ?it/s]100%|██████████| 12/12 [00:00<00:00, 585251.72it/s]
+
+  0%|          | 0/80 [00:00<?, ?it/s]
+100%|██████████| 80/80 [00:00<00:00, 2819700.17it/s]
 connector_type
-entailment     3
-reasoning      3
-contrasting    3
-Neutral        3
+entailment     20
+reasoning      20
+Neutral        20
+contrasting    20
 Name: count, dtype: int64
-Traceback (most recent call last):
-  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/run.py", line 33, in <module>
-    train_test_splitter.run()
-  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 192, in run
-    X_train, X_test, X_val = self.pair_train_test_split(
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 120, in pair_train_test_split
-    train_inds, test_val_inds = next(
-                                ^^^^^
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1843, in split
-    for train, test in self._iter_indices(X, y, groups):
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2094, in _iter_indices
-    for group_train, group_test in super()._iter_indices(X=classes):
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1849, in _iter_indices
-    n_train, n_test = _validate_shuffle_split(
-                      ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2355, in _validate_shuffle_split
-    raise ValueError(
-ValueError: test_size=1 should be either positive and smaller than the number of samples 1 or a float in the (0, 1) range
+Finding class count
+
+  0%|          | 0/55 [00:00<?, ?it/s]
+100%|██████████| 55/55 [00:00<00:00, 2078258.74it/s]
+
+  0%|          | 0/55 [00:00<?, ?it/s]
+100%|██████████| 55/55 [00:00<00:00, 1432836.77it/s]
+
+  0%|          | 0/14 [00:00<?, ?it/s]
+100%|██████████| 14/14 [00:00<00:00, 1048576.00it/s]
+
+  0%|          | 0/14 [00:00<?, ?it/s]
+100%|██████████| 14/14 [00:00<00:00, 752823.79it/s]
+
+  0%|          | 0/14 [00:00<?, ?it/s]
+100%|██████████| 14/14 [00:00<00:00, 1012418.21it/s]
+Finding class count
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+100%|██████████| 13/13 [00:00<00:00, 924168.68it/s]
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+100%|██████████| 13/13 [00:00<00:00, 924168.68it/s]
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 349525.33it/s]
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 335544.32it/s]
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 328965.02it/s]
+Finding class count
+
+  0%|          | 0/12 [00:00<?, ?it/s]
+100%|██████████| 12/12 [00:00<00:00, 883011.37it/s]
+
+  0%|          | 0/12 [00:00<?, ?it/s]
+100%|██████████| 12/12 [00:00<00:00, 621378.37it/s]
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 178481.02it/s]
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 167772.16it/s]
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 178481.02it/s]
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+100%|██████████| 8/8 [00:00<00:00, 645277.54it/s]
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+100%|██████████| 8/8 [00:00<00:00, 684784.33it/s]
+
+  0%|          | 0/52 [00:00<?, ?it/s]
+100%|██████████| 52/52 [00:00<00:00, 2987723.40it/s]
+
+  0%|          | 0/776 [00:00<?, ?it/s]
+100%|██████████| 776/776 [00:00<00:00, 6027370.19it/s]
+Finding class count
+
+  0%|          | 0/92 [00:00<?, ?it/s]
+100%|██████████| 92/92 [00:00<00:00, 2167842.52it/s]
+
+  0%|          | 0/92 [00:00<?, ?it/s]
+100%|██████████| 92/92 [00:00<00:00, 3298085.20it/s]
+
+  0%|          | 0/24 [00:00<?, ?it/s]
+100%|██████████| 24/24 [00:00<00:00, 1706157.56it/s]
+
+  0%|          | 0/24 [00:00<?, ?it/s]
+100%|██████████| 24/24 [00:00<00:00, 1677721.60it/s]
+
+  0%|          | 0/24 [00:00<?, ?it/s]
+100%|██████████| 24/24 [00:00<00:00, 1650217.97it/s]
+Saving train split
+
+  0%|          | 0/60 [00:00<?, ?it/s]
+100%|██████████| 60/60 [00:00<00:00, 165892.05it/s]
+Saving val split
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+100%|██████████| 8/8 [00:00<00:00, 101989.16it/s]
+Saving test split
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+100%|██████████| 8/8 [00:00<00:00, 151830.01it/s]
+Train length: 60
+Val length: 8
+Test length: 8
