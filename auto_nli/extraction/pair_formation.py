@@ -339,10 +339,13 @@ class PairExtactor:
 
     def extract_entailments(self):
         """Finds sentence entailments in text and saves them to disk"""
-        paragraphs = self.text_data.pop("text")
-        entailments = self.find_entailments(
-            paragraphs
-        )
-        if len(entailments) > 0:
-            saving_path = os.path.join(self.save_folder, f"{self.text_data['id']}.npy")
-            np.save(saving_path, entailments)
+        try:
+            paragraphs = self.text_data.pop("text")
+            entailments = self.find_entailments(
+                paragraphs
+            )
+            if len(entailments) > 0:
+                saving_path = os.path.join(self.save_folder, f"{self.text_data['id']}.npy")
+                np.save(saving_path, entailments)
+        except:
+            pass # Some articles may be empty

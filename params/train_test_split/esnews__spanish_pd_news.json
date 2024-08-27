@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/esnews__spanish_pd_news/esnews__spanish_pd_news.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/esnews__spanish_pd_news/",
+    "train_balanced": true,
+    "test_size": 0.04,
+    "val_size": 0.5,
+    "random_seed": 42
+}
