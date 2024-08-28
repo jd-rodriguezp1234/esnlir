@@ -1,4 +1,38 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.5s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.1946585239664954s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.01719188690185547s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done  92 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done 122 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.013642072677612305s.) Setting batch_size=8.
+[Parallel(n_jobs=16)]: Done 178 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done 243 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.02312493324279785s.) Setting batch_size=16.
+[Parallel(n_jobs=16)]: Done 368 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done 520 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.016829967498779297s.) Setting batch_size=32.
+[Parallel(n_jobs=16)]: Done 856 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.021888017654418945s.) Setting batch_size=64.
+[Parallel(n_jobs=16)]: Done 1290 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done 1995 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.03371572494506836s.) Setting batch_size=128.
+[Parallel(n_jobs=16)]: Done 3088 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done 3788 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done 4068 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 4356 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 4464 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 4580 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 4696 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 4872 out of 4903 | elapsed:    3.9s remaining:    0.0s
+[Parallel(n_jobs=16)]: Done 4903 out of 4903 | elapsed:    3.9s finished
 Extracting complete sentences only
-WHOLE PROCESS DURATION: 5.963653802871704
+Writing sentences to {output_file}
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  2.53it/s]100%|██████████| 1/1 [00:00<00:00,  2.53it/s]
+WHOLE PROCESS DURATION: 5.57020378112793
