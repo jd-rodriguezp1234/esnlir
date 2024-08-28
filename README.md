@@ -30,6 +30,8 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__raw_google_colombian_spanish_speech.json" >& "logs/extraction/eslegal__raw_google_colombian_spanish_speech.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__raw_historias_conflicto_armado_colombia.json" >& "logs/extraction/eslegal__raw_historias_conflicto_armado_colombia.log"
+
 
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
@@ -56,4 +58,4 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__libros.json" >& "logs/train_test_split/eslegal__libros.log"
 
-python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__raw_google_colombian_spanish_speech.json" >& "logs/train_test_split/eslegal__raw_google_colombian_spanish_speech.log"
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__raw_historias_conflicto_armado_colombia.json" >& "logs/train_test_split/eslegal__raw_historias_conflicto_armado_colombia.log"
