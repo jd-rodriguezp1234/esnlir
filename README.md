@@ -58,6 +58,8 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/estheses__Escuela de Gobierno Alberto Lleras Camargo.json" >& "logs/extraction/estheses__Escuela de Gobierno Alberto Lleras Camargo.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/estheses__Facultad de Administración.json" >& "logs/extraction/estheses__Facultad de Administración.log"
+
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
 
@@ -106,3 +108,5 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.json" >& "logs/train_test_split/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/estheses__Escuela de Gobierno Alberto Lleras Camargo.json" >& "logs/train_test_split/estheses__Escuela de Gobierno Alberto Lleras Camargo.log"
+
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/estheses__Facultad de Administraciónjson" >& "logs/train_test_split/estheses__Facultad de Administración.log"
