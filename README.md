@@ -16,6 +16,9 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__api_colombia.json" >& "logs/extraction/eslegal__api_colombia.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__api_colombia.json" >& "logs/extraction/eslegal__api_colombia.log"
+
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__entrevistas_comision_verdad.json" >& "logs/extraction/eslegal__entrevistas_comision_verdad.log"
 
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
@@ -31,3 +34,5 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esconversation__spanish_chinese.json" >& "logs/train_test_split/esconversation__spanish_chinese.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__api_colombia.json" >& "logs/train_test_split/eslegal__api_colombia.log"
+
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__entrevistas_comision_verdad.json" >& "logs/train_test_split/eslegal__entrevistas_comision_verdad.log"
