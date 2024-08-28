@@ -1,5 +1,16 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=16)]: Done  63 out of  85 | elapsed:    4.0s remaining:    1.4s
+[Parallel(n_jobs=16)]: Done  72 out of  85 | elapsed:    4.0s remaining:    0.7s
+[Parallel(n_jobs=16)]: Done  81 out of  85 | elapsed:    4.1s remaining:    0.2s
+[Parallel(n_jobs=16)]: Done  85 out of  85 | elapsed:    4.2s finished
 Extracting complete sentences only
-3
-WHOLE PROCESS DURATION: 14.656169652938843
+Writing sentences to {output_file}
+  0%|          | 0/19 [00:00<?, ?it/s]  5%|▌         | 1/19 [00:00<00:11,  1.63it/s] 11%|█         | 2/19 [00:01<00:09,  1.80it/s] 16%|█▌        | 3/19 [00:01<00:08,  1.88it/s] 21%|██        | 4/19 [00:02<00:12,  1.24it/s] 26%|██▋       | 5/19 [00:03<00:09,  1.47it/s] 32%|███▏      | 6/19 [00:04<00:09,  1.37it/s] 37%|███▋      | 7/19 [00:04<00:07,  1.58it/s] 42%|████▏     | 8/19 [00:05<00:06,  1.72it/s] 47%|████▋     | 9/19 [00:05<00:06,  1.62it/s] 53%|█████▎    | 10/19 [00:06<00:05,  1.78it/s] 58%|█████▊    | 11/19 [00:06<00:04,  1.90it/s] 63%|██████▎   | 12/19 [00:07<00:03,  1.92it/s] 68%|██████▊   | 13/19 [00:07<00:03,  2.00it/s] 74%|███████▎  | 14/19 [00:08<00:02,  2.04it/s] 79%|███████▉  | 15/19 [00:08<00:01,  2.07it/s] 84%|████████▍ | 16/19 [00:08<00:01,  2.11it/s] 89%|████████▉ | 17/19 [00:09<00:00,  2.13it/s] 95%|█████████▍| 18/19 [00:09<00:00,  2.17it/s]100%|██████████| 19/19 [00:10<00:00,  1.94it/s]100%|██████████| 19/19 [00:10<00:00,  1.81it/s]
+WHOLE PROCESS DURATION: 15.943832159042358
