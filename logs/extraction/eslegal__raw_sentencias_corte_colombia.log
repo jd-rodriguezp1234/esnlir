@@ -1,4 +1,120 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.18676224791087412s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.04947352409362793s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done  99 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=16)]: Done 133 tasks      | elapsed:    4.2s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.12788987159729004s.) Setting batch_size=8.
+[Parallel(n_jobs=16)]: Done 174 tasks      | elapsed:    4.4s
+[Parallel(n_jobs=16)]: Done 250 tasks      | elapsed:    4.6s
+[Parallel(n_jobs=16)]: Done 366 tasks      | elapsed:    4.9s
+[Parallel(n_jobs=16)]: Done 527 tasks      | elapsed:    5.1s
+[Parallel(n_jobs=16)]: Done 695 tasks      | elapsed:    5.6s
+[Parallel(n_jobs=16)]: Done 872 tasks      | elapsed:    6.0s
+[Parallel(n_jobs=16)]: Done 1056 tasks      | elapsed:    6.2s
+[Parallel(n_jobs=16)]: Done 1256 tasks      | elapsed:    6.5s
+[Parallel(n_jobs=16)]: Done 1456 tasks      | elapsed:    7.1s
+[Parallel(n_jobs=16)]: Done 1672 tasks      | elapsed:    7.4s
+[Parallel(n_jobs=16)]: Done 1888 tasks      | elapsed:    7.9s
+[Parallel(n_jobs=16)]: Done 2120 tasks      | elapsed:    8.4s
+[Parallel(n_jobs=16)]: Done 2352 tasks      | elapsed:    8.8s
+[Parallel(n_jobs=16)]: Done 2600 tasks      | elapsed:    9.4s
+[Parallel(n_jobs=16)]: Done 2848 tasks      | elapsed:    9.9s
+[Parallel(n_jobs=16)]: Done 3112 tasks      | elapsed:   10.4s
+[Parallel(n_jobs=16)]: Done 3376 tasks      | elapsed:   11.0s
+[Parallel(n_jobs=16)]: Done 3656 tasks      | elapsed:   11.3s
+[Parallel(n_jobs=16)]: Done 3936 tasks      | elapsed:   11.6s
+[Parallel(n_jobs=16)]: Done 4232 tasks      | elapsed:   12.1s
+[Parallel(n_jobs=16)]: Done 4528 tasks      | elapsed:   12.8s
+[Parallel(n_jobs=16)]: Done 4840 tasks      | elapsed:   13.2s
+[Parallel(n_jobs=16)]: Done 5152 tasks      | elapsed:   14.1s
+[Parallel(n_jobs=16)]: Done 5480 tasks      | elapsed:   14.5s
+[Parallel(n_jobs=16)]: Done 5808 tasks      | elapsed:   15.0s
+[Parallel(n_jobs=16)]: Done 6152 tasks      | elapsed:   15.9s
+[Parallel(n_jobs=16)]: Done 6496 tasks      | elapsed:   16.3s
+[Parallel(n_jobs=16)]: Done 6856 tasks      | elapsed:   17.0s
+[Parallel(n_jobs=16)]: Done 7216 tasks      | elapsed:   18.2s
+[Parallel(n_jobs=16)]: Done 7592 tasks      | elapsed:   18.9s
+[Parallel(n_jobs=16)]: Done 7968 tasks      | elapsed:   19.8s
+[Parallel(n_jobs=16)]: Done 8360 tasks      | elapsed:   20.9s
+[Parallel(n_jobs=16)]: Done 8752 tasks      | elapsed:   21.8s
+[Parallel(n_jobs=16)]: Done 9160 tasks      | elapsed:   23.5s
+[Parallel(n_jobs=16)]: Done 9568 tasks      | elapsed:   24.5s
+[Parallel(n_jobs=16)]: Done 9992 tasks      | elapsed:   25.8s
+[Parallel(n_jobs=16)]: Done 10416 tasks      | elapsed:   27.0s
+[Parallel(n_jobs=16)]: Done 10856 tasks      | elapsed:   28.1s
+[Parallel(n_jobs=16)]: Done 11296 tasks      | elapsed:   29.7s
+[Parallel(n_jobs=16)]: Done 11752 tasks      | elapsed:   31.0s
+[Parallel(n_jobs=16)]: Done 12208 tasks      | elapsed:   33.3s
+[Parallel(n_jobs=16)]: Done 12680 tasks      | elapsed:   34.7s
+[Parallel(n_jobs=16)]: Done 13152 tasks      | elapsed:   37.0s
+[Parallel(n_jobs=16)]: Done 13640 tasks      | elapsed:   38.4s
+[Parallel(n_jobs=16)]: Done 14128 tasks      | elapsed:   40.6s
+[Parallel(n_jobs=16)]: Done 14632 tasks      | elapsed:   42.2s
+[Parallel(n_jobs=16)]: Done 15136 tasks      | elapsed:   44.9s
+[Parallel(n_jobs=16)]: Done 15656 tasks      | elapsed:   46.8s
+[Parallel(n_jobs=16)]: Batch computation too slow (2.513126032160026s.) Setting batch_size=1.
+[Parallel(n_jobs=16)]: Done 15987 tasks      | elapsed:   48.8s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.190834638869235s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done 16103 tasks      | elapsed:   49.4s
+[Parallel(n_jobs=16)]: Done 16234 tasks      | elapsed:   50.3s
+[Parallel(n_jobs=16)]: Done 16378 tasks      | elapsed:   51.7s
+[Parallel(n_jobs=16)]: Done 16516 tasks      | elapsed:   54.0s
+[Parallel(n_jobs=16)]: Done 16658 tasks      | elapsed:   54.9s
+[Parallel(n_jobs=16)]: Done 16800 tasks      | elapsed:   55.8s
+[Parallel(n_jobs=16)]: Done 16946 tasks      | elapsed:   56.8s
+[Parallel(n_jobs=16)]: Done 17092 tasks      | elapsed:   58.9s
+[Parallel(n_jobs=16)]: Done 17242 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=16)]: Done 17392 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=16)]: Done 17546 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Done 17700 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Batch computation too slow (2.0739446152162153s.) Setting batch_size=1.
+[Parallel(n_jobs=16)]: Done 17858 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Batch computation too fast (0.19405198097229004s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done 17984 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Done 18146 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Done 18308 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Done 18474 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=16)]: Done 18640 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=16)]: Done 18810 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=16)]: Done 18980 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=16)]: Done 19154 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=16)]: Done 19328 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=16)]: Done 19506 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 19684 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 19866 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 20048 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 20234 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 20420 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=16)]: Done 20610 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=16)]: Done 20800 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=16)]: Done 20994 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=16)]: Done 21188 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=16)]: Done 21386 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=16)]: Done 21584 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=16)]: Done 21786 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=16)]: Done 21988 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=16)]: Done 22194 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=16)]: Done 22400 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=16)]: Done 22610 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=16)]: Batch computation too slow (2.0073872529446235s.) Setting batch_size=1.
+[Parallel(n_jobs=16)]: Done 22786 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=16)]: Batch computation too fast (0.19263651422695807s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Batch computation too fast (0.17956972122192383s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done 22926 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=16)]: Done 23344 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=16)]: Done 23708 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=16)]: Done 23719 out of 23750 | elapsed:  1.7min remaining:    0.1s
+[Parallel(n_jobs=16)]: Done 23750 out of 23750 | elapsed:  1.8min finished
 Extracting complete sentences only
-WHOLE PROCESS DURATION: 2454.13264131546
+Writing sentences to {output_file}
+  0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [01:17<20:36, 77.28s/it] 12%|█▏        | 2/17 [02:36<19:34, 78.30s/it] 18%|█▊        | 3/17 [04:05<19:23, 83.07s/it] 24%|██▎       | 4/17 [05:33<18:25, 85.03s/it] 29%|██▉       | 5/17 [07:58<21:21, 106.80s/it] 35%|███▌      | 6/17 [10:43<23:14, 126.76s/it] 41%|████      | 7/17 [12:43<20:45, 124.52s/it] 47%|████▋     | 8/17 [14:57<19:05, 127.30s/it] 53%|█████▎    | 9/17 [17:03<16:55, 126.94s/it] 59%|█████▉    | 10/17 [19:51<16:16, 139.56s/it] 65%|██████▍   | 11/17 [21:27<12:37, 126.27s/it] 71%|███████   | 12/17 [22:31<08:56, 107.28s/it] 76%|███████▋  | 13/17 [23:32<06:14, 93.54s/it]  82%|████████▏ | 14/17 [24:41<04:18, 86.11s/it] 88%|████████▊ | 15/17 [25:51<02:42, 81.01s/it] 94%|█████████▍| 16/17 [27:05<01:18, 78.90s/it]100%|██████████| 17/17 [27:11<00:00, 57.19s/it]100%|██████████| 17/17 [27:11<00:00, 95.99s/it]
+WHOLE PROCESS DURATION: 1739.1679604053497

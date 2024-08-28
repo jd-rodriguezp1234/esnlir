@@ -2,7 +2,7 @@
     "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/eslegal__raw_sentencias_corte_colombia/eslegal__raw_sentencias_corte_colombia.jsonl",
     "output_folder": "/data/TESIS/nli-refactor/data/splits_data/eslegal__raw_sentencias_corte_colombia/",
     "train_balanced": true,
-    "test_size": 0.1,
+    "test_size": 0.045,
     "val_size": 0.5,
     "random_seed": 42
 }
