@@ -2,7 +2,7 @@
     "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/estheses__Facultad de Ingeniería/estheses__Facultad de Ingeniería.jsonl",
     "output_folder": "/data/TESIS/nli-refactor/data/splits_data/estheses__Facultad de Ingeniería/",
     "train_balanced": true,
-    "test_size": 0.17,
+    "test_size": 0.15,
     "val_size": 0.5,
     "random_seed": 42
 }
