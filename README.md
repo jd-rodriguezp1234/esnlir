@@ -54,6 +54,8 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esnews__spanish_pd_news.json" >& "logs/extraction/esnews__spanish_pd_news.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.json" >& "logs/extraction/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.log"
+
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
 
@@ -98,3 +100,5 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esnews__contrast_it.json" >& "logs/train_test_split/esnews__contrast_it.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esnews__spanish_pd_news.json" >& "logs/train_test_split/esnews__spanish_pd_news.log"
+
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.json" >& "logs/train_test_split/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.log"
