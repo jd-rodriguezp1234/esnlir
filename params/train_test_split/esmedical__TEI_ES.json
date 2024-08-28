@@ -2,7 +2,7 @@
     "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/esmedical__TEI_ES/esmedical__TEI_ES.jsonl",
     "output_folder": "/data/TESIS/nli-refactor/data/splits_data/esmedical__TEI_ES/",
     "train_balanced": true,
-    "test_size": 0.1,
+    "test_size": 200,
     "val_size": 0.5,
     "random_seed": 42
 }
