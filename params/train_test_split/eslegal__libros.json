@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/eslegal__libros/eslegal__libros.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/eslegal__libros/",
+    "train_balanced": true,
+    "test_size": 2,
+    "val_size": 0.5,
+    "random_seed": 42
+}
