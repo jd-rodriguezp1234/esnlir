@@ -2,7 +2,7 @@
     "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/esbooks__crawling/esbooks__crawling.jsonl",
     "output_folder": "/data/TESIS/nli-refactor/data/splits_data/esbooks__crawling/",
     "train_balanced": true,
-    "test_size": 0.015,
+    "test_size": 0.0057,
     "val_size": 0.5,
     "random_seed": 42
 }
