@@ -1,23 +1,22 @@
 [Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
-[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.6s
-[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.7s
-[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.8s
-[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    3.9s
-[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    3.9s
-[Parallel(n_jobs=16)]: Batch computation too fast (0.19335168358422894s.) Setting batch_size=2.
-[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    4.0s
-[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    4.1s
-[Parallel(n_jobs=16)]: Batch computation too fast (0.11222004890441895s.) Setting batch_size=4.
-[Parallel(n_jobs=16)]: Done  99 tasks      | elapsed:    4.2s
-[Parallel(n_jobs=16)]: Done 132 tasks      | elapsed:    4.5s
-[Parallel(n_jobs=16)]: Done 174 tasks      | elapsed:    4.9s
-[Parallel(n_jobs=16)]: Done 247 tasks      | elapsed:    5.3s
-[Parallel(n_jobs=16)]: Done 320 tasks      | elapsed:    5.7s
-[Parallel(n_jobs=16)]: Done 456 out of 487 | elapsed:    6.4s remaining:    0.4s
-[Parallel(n_jobs=16)]: Done 487 out of 487 | elapsed:    6.5s finished
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    4.3s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    4.4s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    4.5s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    4.6s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    4.7s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.18349963075562123s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    4.8s
+[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    4.9s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.1275346279144287s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done  99 tasks      | elapsed:    5.0s
+[Parallel(n_jobs=16)]: Done 133 tasks      | elapsed:    5.3s
+[Parallel(n_jobs=16)]: Done 174 tasks      | elapsed:    5.8s
+[Parallel(n_jobs=16)]: Done 247 tasks      | elapsed:    6.2s
+[Parallel(n_jobs=16)]: Done 323 tasks      | elapsed:    6.8s
+[Parallel(n_jobs=16)]: Done 487 out of 487 | elapsed:    7.9s finished
 Extracting complete sentences only
 Writing sentences to {output_file}
-  0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [00:06<01:47,  6.71s/it] 12%|█▏        | 2/17 [00:13<01:43,  6.88s/it] 18%|█▊        | 3/17 [00:18<01:21,  5.80s/it] 24%|██▎       | 4/17 [00:26<01:26,  6.67s/it] 29%|██▉       | 5/17 [00:34<01:25,  7.09s/it] 35%|███▌      | 6/17 [00:39<01:13,  6.65s/it] 41%|████      | 7/17 [00:47<01:08,  6.84s/it] 47%|████▋     | 8/17 [00:55<01:05,  7.28s/it] 53%|█████▎    | 9/17 [01:01<00:54,  6.81s/it] 59%|█████▉    | 10/17 [01:08<00:49,  7.07s/it] 65%|██████▍   | 11/17 [01:13<00:37,  6.29s/it] 71%|███████   | 12/17 [01:19<00:32,  6.41s/it] 76%|███████▋  | 13/17 [01:26<00:25,  6.36s/it] 82%|████████▏ | 14/17 [01:31<00:18,  6.10s/it] 88%|████████▊ | 15/17 [01:38<00:12,  6.17s/it] 94%|█████████▍| 16/17 [01:45<00:06,  6.65s/it]100%|██████████| 17/17 [01:47<00:00,  5.22s/it]100%|██████████| 17/17 [01:47<00:00,  6.33s/it]
-WHOLE PROCESS DURATION: 115.4814875125885
+  0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [00:08<02:18,  8.67s/it] 12%|█▏        | 2/17 [00:17<02:11,  8.80s/it] 18%|█▊        | 3/17 [00:25<01:56,  8.29s/it] 24%|██▎       | 4/17 [00:34<01:51,  8.56s/it] 29%|██▉       | 5/17 [00:43<01:44,  8.72s/it] 35%|███▌      | 6/17 [00:51<01:32,  8.40s/it] 41%|████      | 7/17 [00:59<01:24,  8.46s/it] 47%|████▋     | 8/17 [01:07<01:14,  8.33s/it] 53%|█████▎    | 9/17 [01:17<01:09,  8.71s/it] 59%|█████▉    | 10/17 [01:26<01:01,  8.75s/it] 65%|██████▍   | 11/17 [01:33<00:49,  8.22s/it] 71%|███████   | 12/17 [01:41<00:41,  8.25s/it] 76%|███████▋  | 13/17 [01:50<00:33,  8.49s/it] 82%|████████▏ | 14/17 [01:58<00:24,  8.26s/it] 88%|████████▊ | 15/17 [02:06<00:16,  8.22s/it] 94%|█████████▍| 16/17 [02:14<00:08,  8.37s/it]100%|██████████| 17/17 [02:21<00:00,  7.89s/it]100%|██████████| 17/17 [02:21<00:00,  8.34s/it]
+WHOLE PROCESS DURATION: 150.8841404914856

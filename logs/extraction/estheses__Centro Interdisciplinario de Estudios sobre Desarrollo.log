@@ -1,15 +1,30 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
-Traceback (most recent call last):
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/run.py", line 33, in <module>
-    article_collector = Collector(
-                        ^^^^^^^^^^
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 43, in __init__
-    self.modulePrefix) = self.__extract_template_namespaces()
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/collection.py", line 64, in __extract_template_namespaces
-    for line in load_dump(self.dump):
-                ^^^^^^^^^^^^^^^^^^^^
-  File "/data/TESIS/nli-refactor/auto_nli/extraction/utils.py", line 22, in load_dump
-    return open(filename, mode, encoding=encoding)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/data/TESIS/nli-refactor/data/raw_data/estheses__Centro Interdisciplinario de Estudios sobre Desarrollo.xml'
+Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    4.0s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    4.1s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    4.2s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    4.3s
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    4.4s
+[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    4.5s
+[Parallel(n_jobs=16)]: Done  96 tasks      | elapsed:    4.7s
+[Parallel(n_jobs=16)]: Done 113 tasks      | elapsed:    4.8s
+[Parallel(n_jobs=16)]: Done 130 tasks      | elapsed:    5.0s
+[Parallel(n_jobs=16)]: Done 149 tasks      | elapsed:    5.2s
+[Parallel(n_jobs=16)]: Done 168 tasks      | elapsed:    5.3s
+[Parallel(n_jobs=16)]: Done 189 tasks      | elapsed:    5.6s
+[Parallel(n_jobs=16)]: Done 210 tasks      | elapsed:    5.8s
+[Parallel(n_jobs=16)]: Done 233 tasks      | elapsed:    6.0s
+[Parallel(n_jobs=16)]: Done 256 tasks      | elapsed:    6.3s
+[Parallel(n_jobs=16)]: Done 281 tasks      | elapsed:    6.5s
+[Parallel(n_jobs=16)]: Done 306 tasks      | elapsed:    6.8s
+[Parallel(n_jobs=16)]: Done 333 tasks      | elapsed:    7.0s
+[Parallel(n_jobs=16)]: Done 360 tasks      | elapsed:    7.2s
+[Parallel(n_jobs=16)]: Done 389 tasks      | elapsed:    7.6s
+[Parallel(n_jobs=16)]: Done 418 tasks      | elapsed:    7.8s
+[Parallel(n_jobs=16)]: Done 477 out of 477 | elapsed:    8.4s finished
+Extracting complete sentences only
+Writing sentences to {output_file}
+  0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [00:09<02:25,  9.07s/it] 12%|█▏        | 2/17 [00:20<02:37, 10.51s/it] 18%|█▊        | 3/17 [00:30<02:21, 10.11s/it] 24%|██▎       | 4/17 [00:39<02:05,  9.66s/it] 29%|██▉       | 5/17 [00:48<01:53,  9.48s/it] 35%|███▌      | 6/17 [00:58<01:44,  9.54s/it] 41%|████      | 7/17 [01:08<01:37,  9.75s/it] 47%|████▋     | 8/17 [01:16<01:23,  9.33s/it] 53%|█████▎    | 9/17 [01:24<01:12,  9.02s/it] 59%|█████▉    | 10/17 [01:33<01:02,  8.87s/it] 65%|██████▍   | 11/17 [01:42<00:53,  8.96s/it] 71%|███████   | 12/17 [01:51<00:44,  8.87s/it] 76%|███████▋  | 13/17 [02:00<00:35,  8.95s/it] 82%|████████▏ | 14/17 [02:08<00:26,  8.78s/it] 88%|████████▊ | 15/17 [02:17<00:17,  8.74s/it] 94%|█████████▍| 16/17 [02:27<00:09,  9.01s/it]100%|██████████| 17/17 [02:28<00:00,  6.86s/it]100%|██████████| 17/17 [02:28<00:00,  8.76s/it]
+WHOLE PROCESS DURATION: 158.67416381835938
