@@ -2,7 +2,7 @@
     "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/estheses__Facultad de Ciencias Sociales/estheses__Facultad de Ciencias Sociales.jsonl",
     "output_folder": "/data/TESIS/nli-refactor/data/splits_data/estheses__Facultad de Ciencias Sociales/",
     "train_balanced": true,
-    "test_size": 0.1,
+    "test_size": 0.2,
     "val_size": 0.5,
     "random_seed": 42
 }
