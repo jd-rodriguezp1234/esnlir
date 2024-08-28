@@ -1,7 +1,7 @@
 {
-    "dump_path": "/data/TESIS/nli-refactor/data/raw_data/escall.xml",
+    "dump_path": "/data/TESIS/nli-refactor/data/raw_data/esconversation__call.xml",
     "min_sentence_length": 3,
-    "collection_folder": "/data/TESIS/nli-refactor/data/sentence_data/escall",
+    "collection_folder": "/data/TESIS/nli-refactor/data/sentence_data/esconversation__call",
     "n_neighbors": 1,
     "strategies": ["first_rand", "second_rand", "both_entailed", "both_random"],
     "max_articles": -1,

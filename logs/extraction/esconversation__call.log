@@ -1,0 +1,40 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
+Starting premise-hypotheses pair collection
+Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   9 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done  18 tasks      | elapsed:    3.6s
+[Parallel(n_jobs=16)]: Done  29 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:    3.7s
+[Parallel(n_jobs=16)]: Done  53 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done  66 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.19253611884430064s.) Setting batch_size=2.
+[Parallel(n_jobs=16)]: Done  81 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Done  96 tasks      | elapsed:    3.8s
+[Parallel(n_jobs=16)]: Batch computation too fast (0.05441594123840332s.) Setting batch_size=4.
+[Parallel(n_jobs=16)]: Done 115 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 148 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=16)]: Done 164 out of 245 | elapsed:    4.0s remaining:    2.0s
+[Parallel(n_jobs=16)]: Done 245 out of 245 | elapsed:    4.0s finished
+Extracting complete sentences only
+Writing sentences to {output_file}
+
+  0%|          | 0/17 [00:00<?, ?it/s]
+  6%|▌         | 1/17 [00:00<00:06,  2.50it/s]
+ 12%|█▏        | 2/17 [00:00<00:05,  2.59it/s]
+ 18%|█▊        | 3/17 [00:01<00:05,  2.64it/s]
+ 24%|██▎       | 4/17 [00:01<00:04,  2.65it/s]
+ 29%|██▉       | 5/17 [00:01<00:04,  2.64it/s]
+ 35%|███▌      | 6/17 [00:02<00:04,  2.59it/s]
+ 41%|████      | 7/17 [00:02<00:03,  2.53it/s]
+ 47%|████▋     | 8/17 [00:03<00:03,  2.54it/s]
+ 53%|█████▎    | 9/17 [00:03<00:03,  2.53it/s]
+ 59%|█████▉    | 10/17 [00:03<00:02,  2.54it/s]
+ 65%|██████▍   | 11/17 [00:04<00:02,  2.62it/s]
+ 71%|███████   | 12/17 [00:04<00:02,  2.44it/s]
+ 76%|███████▋  | 13/17 [00:05<00:01,  2.50it/s]
+ 82%|████████▏ | 14/17 [00:05<00:01,  2.59it/s]
+ 88%|████████▊ | 15/17 [00:05<00:00,  2.62it/s]
+ 94%|█████████▍| 16/17 [00:06<00:00,  2.44it/s]
+100%|██████████| 17/17 [00:06<00:00,  2.51it/s]
+100%|██████████| 17/17 [00:06<00:00,  2.55it/s]
+WHOLE PROCESS DURATION: 11.98388409614563
