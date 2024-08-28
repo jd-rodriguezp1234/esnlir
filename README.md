@@ -38,6 +38,10 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__raw_sentencias_corte_colombia.json" >& "logs/extraction/eslegal__raw_sentencias_corte_colombia.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/eslegal__raw_sentencias_corte_colombia.json" >& "logs/extraction/eslegal__raw_sentencias_corte_colombia.log"
+
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esmedical__BVS.json" >& "logs/extraction/esmedical__BVS.log"
+
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
 
@@ -70,3 +74,5 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__raw_reglamiento_aeronautico_colombiano.json" >& "logs/train_test_split/eslegal__raw_reglamiento_aeronautico_colombiano.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/eslegal__raw_sentencias_corte_colombia.json" >& "logs/train_test_split/eslegal__raw_sentencias_corte_colombia.log"
+
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esmedical__BVS.json" >& "logs/train_test_split/esmedical__BVS.log"
