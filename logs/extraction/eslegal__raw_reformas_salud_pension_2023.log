@@ -1,4 +1,8 @@
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
 Starting premise-hypotheses pair collection
 Extracting premise-hypothesis pairs from each file
+[Parallel(n_jobs=16)]: Done   1 tasks      | elapsed:    2.6s
 Extracting complete sentences only
-WHOLE PROCESS DURATION: 4.567052602767944
+Writing sentences to {output_file}
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:02<00:00,  2.39s/it]100%|██████████| 1/1 [00:02<00:00,  2.39s/it]
+WHOLE PROCESS DURATION: 6.245423078536987
