@@ -1,0 +1,8 @@
+{
+    "examples_file": "/data/TESIS/nli-refactor/data/sentence_data/esarticles__eswiki/esarticles__eswiki.jsonl",
+    "output_folder": "/data/TESIS/nli-refactor/data/splits_data/esarticles__eswiki/",
+    "train_balanced": true,
+    "test_size": 0.05,
+    "val_size": 0.5,
+    "random_seed": 42
+}
