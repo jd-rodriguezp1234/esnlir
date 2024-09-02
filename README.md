@@ -94,6 +94,7 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/estalks__TED.json" >& "logs/extraction/estalks__TED.log"
 
+python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esbooks__elchico.json" >& "logs/extraction/esbooks__elchico.log"
 
 ## Execution of train/val/test split
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
@@ -179,3 +180,5 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__eswikibooks.json" >& "logs/train_test_split/esbooks__eswikibooks.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/estalks__TED.json" >& "logs/train_test_split/estalks__TED.log"
+
+python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__elchico.json" >& "logs/train_test_split/esbooks__elchico.log"
