@@ -19,13 +19,15 @@ class DatasetMerger:
     def form_split(self, split: str):
         splits = [] 
         for config in tqdm(self.dataset_configs):
-            if (split in ["train", "val"]) and (config["only_test"]):
+            if (split in ["train", "val"]) and (config["only_test"] == True):
                 df_sub_dataset = pd.DataFrame()
             else:
                 path = os.path.join(config["read_path"], f"{split}.jsonl")
                 df_sub_dataset = pd.read_json(path, lines=True)
+                df_sub_dataset["dataset"] = config["dataset"]
                 df_sub_dataset["genre"] = config["genre"]
                 df_sub_dataset["domain"] = config["domain"]
+                df_sub_dataset["connector_type"] = df_sub_dataset["connector_type"].str.lower()
             splits.append(df_sub_dataset)
         return pd.concat(splits).sample(frac=1)
     
