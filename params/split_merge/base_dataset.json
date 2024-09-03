@@ -1,0 +1,7 @@
+{
+    "datasets_folder": "/data/TESIS/nli-refactor/data/splits_data",
+    "dataset_stats_file": "/data/TESIS/nli-refactor/params/split_merge/dataset_stats.csv",
+    "output_folder": "data/base_dataset",
+    "only_test": true,
+    "random_seed": 42
+}

@@ -190,3 +190,7 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/escomments__reddit.json" >& "logs/train_test_split/escomments__reddit.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__libreriaunal.json" >& "logs/train_test_split/esbooks__libreriaunal.log"
+
+## Dataset formation
+
+python -W ignore auto_nli/split_merge/run.py --config-file "/data/TESIS/nli-refactor/params/split_merge/base_dataset.json" >& "/data/TESIS/nli-refactor/logs/split_merge/base_dataset.log"
