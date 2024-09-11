@@ -1,0 +1,14 @@
+{
+    "model_type": "bertin-project/bertin-roberta-base-spanish",
+    "dataset_folder": "/data/TESIS/nli-refactor/data/base_dataset",
+    "n_epochs": 3,
+    "output_folder": "/data/TESIS/nli-refactor/model/roberta",
+    "monitor": "f1_score",
+    "patience": 3,
+    "batch_size": 16,
+    "only_hypothesis": true,
+    "warmup_steps": 0,
+    "random_seed": 42,
+    "learning_rate": 2e-5,
+    "device": "cuda"
+}

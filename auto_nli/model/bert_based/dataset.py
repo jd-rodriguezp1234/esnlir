@@ -12,22 +12,26 @@ from sklearn.utils.class_weight import compute_class_weight
 
 class BERTDataset(Dataset):
     def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False):
-        print("Loading dataset located in {dataframe_file}")
+        print(f"Loading dataset located in {dataframe_file}")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
         )
         data = pd.read_json(dataframe_file, lines=True)[:1000].sort_values("connector_type") # FIXME small sample to test output
 
-        classes = sorted(data["connector_type"].unique())
+        self.classes = sorted(data["connector_type"].unique())
 
         self.class_weights = compute_class_weight(
             class_weight="balanced",
-            classes=np.array(classes),
+            classes=np.array(self.classes),
             y=data["connector_type"].values
         )
 
         self.first_sentences = data["sentence_1"].values
         self.second_sentences = data["sentence_2"].values
+
+        self.datasets = data["dataset"].tolist()
+        self.genres = data["genre"].tolist()
+        self.domains = data["domain"].tolist()
 
         self.targets = pd.get_dummies(data["connector_type"]).astype(int).values
         self.n_classes = len(self.class_weights)

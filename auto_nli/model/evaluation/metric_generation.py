@@ -89,7 +89,14 @@ class MetricGenerator:
         return df_metrics.sort_values("mean_accuracy", ascending=False)
     
     def run(self):
+        conf_mat = confusion_matrix(self.true_labels, self.predicted_labels)
+        df_conf = pd.DataFrame(
+            data=conf_mat,
+            index=self.classes,
+            columns=self.classes
+        )
         metric_results = {
+            f"{self.data_split}/total/confusion_matrix": df_conf,
             f"{self.data_split}/total/labels": pd.DataFrame({
                 "true_label": [self.classes[label] for label in self.true_labels],
                 "predicted_label": [self.classes[label] for label in self.predicted_labels]
