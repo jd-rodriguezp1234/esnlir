@@ -19,13 +19,14 @@ class BERTDataset(Dataset):
         )
         data = pd.read_json(dataframe_file, lines=True).sort_values("connector_type")
         if max_samples is not None:
-            data["connector_type__dataset"] = data["connector_type"] + " " + data["dataset"]
-            data, _ = train_test_split(
-                data,
-                train_size=max_samples,
-                stratify=data["connector_type__dataset"]
-            )
-            gc.collect()
+            if max_samples <= len(data):
+                data["connector_type__dataset"] = data["connector_type"] + " " + data["dataset"]
+                data, _ = train_test_split(
+                    data,
+                    train_size=max_samples,
+                    stratify=data["connector_type__dataset"]
+                )
+                gc.collect()
         self.classes = sorted(data["connector_type"].unique())
 
         self.class_weights = compute_class_weight(
