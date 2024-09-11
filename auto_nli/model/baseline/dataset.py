@@ -20,7 +20,7 @@ class Dataset:
         train_dataset = pd.read_json(
             [path for path in paths if "train.json" in path][0],
             lines=True
-        ).sample(n=1000) # FIXME
+        )
         train_sentences, train_labels, self.bow_vectorizer, self.label_encoder = self.dataset_to_bow(
             train_dataset,
             None,
@@ -41,7 +41,7 @@ class Dataset:
             if "train.json" not in path:
                 split = path.split("/")[-1].replace(".json", "")
                 print(f"Loading split {split}")
-                data = pd.read_json(path, lines=True).sample(n=1000) # FIXME
+                data = pd.read_json(path, lines=True)
                 sentences, labels = self.dataset_to_bow(
                     data,
                     self.bow_vectorizer,
