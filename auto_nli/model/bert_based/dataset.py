@@ -1,0 +1,82 @@
+"""Module for BERT Based model Datasets"""
+import gc
+import torch
+import numpy as np
+import pandas as pd
+
+from torch.utils.data import Dataset, DataLoader
+import transformers
+from transformers import AutoTokenizer
+
+from sklearn.utils.class_weight import compute_class_weight
+
+class BERTDataset(Dataset):
+    def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False):
+        print("Loading dataset located in {dataframe_file}")
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_type
+        )
+        data = pd.read_json(dataframe_file, lines=True)[:1000].sort_values("connector_type") # FIXME small sample to test output
+
+        classes = sorted(data["connector_type"].unique())
+
+        self.class_weights = compute_class_weight(
+            class_weight="balanced",
+            classes=np.array(classes),
+            y=data["connector_type"].values
+        )
+
+        self.first_sentences = data["sentence_1"].values
+        self.second_sentences = data["sentence_2"].values
+
+        self.targets = pd.get_dummies(data["connector_type"]).astype(int).values
+        self.n_classes = len(self.class_weights)
+
+        self.max_len = max_len
+
+        self.only_hypothesis = only_hypothesis
+        
+        del data
+        gc.collect()
+
+    def __len__(self):
+        return len(self.first_sentences)
+    
+    def __getitem__(self, index):
+        sentence_1 = self.first_sentences[index]
+        sentence_2 = self.second_sentences[index]
+        old_level = transformers.logging.get_verbosity()
+        transformers.logging.set_verbosity_error()
+        inputs = (
+            self.tokenizer.encode_plus(
+                text=sentence_1,
+                text_pair=sentence_2,
+                add_special_tokens=True,
+                max_length=self.max_len,
+                padding='max_length',
+                return_token_type_ids=True,
+                truncation='longest_first'
+            )
+            if not self.only_hypothesis
+            else self.tokenizer.encode_plus(
+                text=sentence_1,
+                add_special_tokens=True,
+                max_length=self.max_len,
+                padding='max_length',
+                return_token_type_ids=True,
+                truncation='longest_first'
+            )
+        )
+        transformers.logging.set_verbosity(old_level)
+
+        ids = inputs['input_ids']
+        mask = inputs['attention_mask']
+        token_type_ids = inputs["token_type_ids"]
+
+
+        return {
+            'input_ids': torch.tensor(ids, dtype=torch.long),
+            'attention_mask': torch.tensor(mask, dtype=torch.long),
+            'token_type_ids': torch.tensor(token_type_ids, dtype=torch.long),
+            'labels': torch.tensor(self.targets[index], dtype=torch.float)
+        }
