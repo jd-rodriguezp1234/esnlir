@@ -9,15 +9,23 @@ import transformers
 from transformers import AutoTokenizer
 
 from sklearn.utils.class_weight import compute_class_weight
+from sklearn.model_selection import train_test_split
 
 class BERTDataset(Dataset):
-    def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False):
+    def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False, max_samples=None):
         print(f"Loading dataset located in {dataframe_file}")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
         )
         data = pd.read_json(dataframe_file, lines=True).sort_values("connector_type")
-
+        if max_samples is not None:
+            data["connector_type__dataset"] = data["connector_type"] + " " + data["dataset"]
+            data, _ = train_test_split(
+                data,
+                train_size=max_samples,
+                stratify=data["connector_type__dataset"]
+            )
+            gc.collect()
         self.classes = sorted(data["connector_type"].unique())
 
         self.class_weights = compute_class_weight(
