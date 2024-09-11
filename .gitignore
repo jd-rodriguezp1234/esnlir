@@ -8,5 +8,5 @@
 **.csv
 **.pt
 **.bin
-**/models
+model/*
 **huggingtoken.txt

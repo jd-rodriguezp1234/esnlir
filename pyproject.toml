@@ -25,6 +25,8 @@ librosa = "^0.10.2.post1"
 openai-whisper = "^20231117"
 ffmpeg = "^1.4"
 pypandoc = "^1.13"
+nltk = "^3.9.1"
+xgboost = "^2.1.1"
 
 
 [build-system]

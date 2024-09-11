@@ -1,0 +1,18 @@
+{
+    "dataset_folder": "/data/TESIS/nli-refactor/data/base_dataset",
+    "output_folder": "/data/TESIS/nli-refactor/model/baseline",
+    "random_seed": 42,
+    "xgboost_config": {
+        "n_estimators": 2000, 
+        "max_depth": 10,
+        "learning_rate": 0.1, 
+        "subsample": 0.7,
+        "colsample_bytree": 0.8, 
+        "colsample_bylevel": 0.8, 
+        "device":"cpu",
+        "eval_metric": ["merror","mlogloss"], 
+        "early_stopping_rounds": 1,
+        "random_state": 42,
+        "seed": 42
+    }
+}

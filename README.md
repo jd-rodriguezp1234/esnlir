@@ -194,3 +194,6 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 ## Dataset formation
 
 python -W ignore auto_nli/split_merge/run.py --config-file "/data/TESIS/nli-refactor/params/split_merge/base_dataset.json" >& "/data/TESIS/nli-refactor/logs/split_merge/base_dataset.log"
+
+## Baseline evaluation
+python -W ignore auto_nli/model/baseline/run.py --config-file "/data/TESIS/nli-refactor/params/model/baseline.json" >& "/data/TESIS/nli-refactor/logs/model/baseline.log"

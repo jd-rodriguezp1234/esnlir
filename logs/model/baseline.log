@@ -1,0 +1,36 @@
+Starting baseline training and evaluation
+Loading split train
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 26329.92it/s]
+Loading split test_spelling
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 23424.80it/s]
+Loading split test_negation
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 22121.51it/s]
+Loading split test_overlap
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 21680.58it/s]
+Loading split test
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 23723.04it/s]
+Loading split val
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 23825.86it/s]
+Loading split test_length_mismatch
+
+  0%|          | 0/1000 [00:00<?, ?it/s]
+100%|██████████| 1000/1000 [00:00<00:00, 18196.39it/s]
+Training XGBOOST model
+[0]	validation_0-merror:0.74600	validation_0-mlogloss:1.38731
+Evaluating split test_spelling
+Evaluating split test_negation
+Evaluating split test_overlap
+Evaluating split test
+Evaluating split test_length_mismatch
