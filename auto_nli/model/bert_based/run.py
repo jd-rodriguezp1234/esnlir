@@ -114,7 +114,7 @@ if __name__ == '__main__':
         os.makedirs(output_folder)
 
     train_loader = BERTDataset(
-        os.path.join(dataset_folder, "val.json"),
+        os.path.join(dataset_folder, "train.json"),
         max_len,
         model_type,
         only_hypothesis
@@ -129,7 +129,7 @@ if __name__ == '__main__':
 
     test_loaders = {
         test_file.split("/")[-1].replace(".json", ""): BERTDataset(
-            os.path.join(dataset_folder, "val.json"),
+            os.path.join(dataset_folder, "test.json"),
             max_len,
             model_type,
             only_hypothesis
