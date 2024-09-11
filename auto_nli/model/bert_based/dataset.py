@@ -16,7 +16,7 @@ class BERTDataset(Dataset):
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
         )
-        data = pd.read_json(dataframe_file, lines=True)[:1000].sort_values("connector_type") # FIXME small sample to test output
+        data = pd.read_json(dataframe_file, lines=True).sort_values("connector_type")
 
         self.classes = sorted(data["connector_type"].unique())
 

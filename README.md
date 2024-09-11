@@ -200,3 +200,7 @@ python -W ignore auto_nli/model/baseline/run.py --config-file "/data/TESIS/nli-r
 
 ## Roberta based models evaluation
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/data/TESIS/nli-refactor/params/model/roberta.json" >& "/data/TESIS/nli-refactor/logs/model/roberta.log"
+
+python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta.log"
+
+/home/jdrodriguezp1234/nli-refactor/params/model
