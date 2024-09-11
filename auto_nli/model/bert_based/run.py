@@ -108,6 +108,7 @@ if __name__ == '__main__':
     random_seed = params.get("random_seed")
     learning_rate = params.get("learning_rate")
     device = params.get("device")
+    max_samples = params.get("max_samples", None)
 
     seed_everything(random_seed)
 
@@ -118,14 +119,16 @@ if __name__ == '__main__':
         os.path.join(dataset_folder, "train.json"),
         max_len,
         model_type,
-        only_hypothesis
+        only_hypothesis,
+        max_samples
     )
 
     val_loader = BERTDataset(
         os.path.join(dataset_folder, "val.json"),
         max_len,
         model_type,
-        only_hypothesis
+        only_hypothesis,
+        max_samples
     )
 
     test_loaders = {
@@ -133,7 +136,8 @@ if __name__ == '__main__':
             os.path.join(dataset_folder, test_file),
             max_len,
             model_type,
-            only_hypothesis
+            only_hypothesis,
+            max_samples
         )
         for test_file in os.listdir(dataset_folder)
         if ("test" in test_file) and (".json" in test_file)
