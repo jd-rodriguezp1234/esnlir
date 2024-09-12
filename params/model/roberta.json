@@ -6,7 +6,7 @@
     "monitor": "f1_score",
     "patience": 3,
     "batch_size": 64,
-    "only_hypothesis": false,
+    "only_premise": false,
     "warmup_steps": 0,
     "random_seed": 42,
     "learning_rate": 2e-5,

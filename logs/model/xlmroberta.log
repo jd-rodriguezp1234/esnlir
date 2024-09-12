@@ -1,1 +1,15 @@
-./notebooks/5_model_train/train_models.sh: line 5: python: command not found
+Starting model training and evaluation
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/train.json
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/val.json
+Traceback (most recent call last):
+  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/run.py", line 126, in <module>
+    val_loader = BERTDataset(
+  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/dataset.py", line 23, in __init__
+    data, _ = train_test_split(
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_param_validation.py", line 213, in wrapper
+    return func(*args, **kwargs)
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/model_selection/_split.py", line 2785, in train_test_split
+    n_train, n_test = _validate_shuffle_split(
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/model_selection/_split.py", line 2372, in _validate_shuffle_split
+    raise ValueError(
+ValueError: train_size=500000 should be either positive and smaller than the number of samples 107860 or a float in the (0, 1) range
