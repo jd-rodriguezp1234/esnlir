@@ -13,7 +13,7 @@ from sklearn.model_selection import train_test_split
 
 class BERTDataset(Dataset):
     def __init__(self, dataframe_file, max_len, model_type, only_premise=False, max_samples=None):
-        print(f"Loading dataset located in {dataframe_file}")
+        print(f"Loading dataset located in {dataframe_file} (max_len={max_len}, model={model_type}, only_premise={only_premise}, max_samples={max_samples})")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
         )
@@ -27,6 +27,8 @@ class BERTDataset(Dataset):
                     stratify=data["connector_type__dataset"]
                 )
                 gc.collect()
+        print("Dataset class count")
+        print(data["connector_type"].value_counts().to_dict())
         self.classes = sorted(data["connector_type"].unique())
 
         self.class_weights = compute_class_weight(
