@@ -10,5 +10,6 @@
     "warmup_steps": 0,
     "random_seed": 42,
     "learning_rate": 2e-5,
-    "device": "cuda:0"
+    "device": "cuda:0",
+    "max_samples": 500000
 }
