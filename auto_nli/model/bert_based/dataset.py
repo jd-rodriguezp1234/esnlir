@@ -12,7 +12,7 @@ from sklearn.utils.class_weight import compute_class_weight
 from sklearn.model_selection import train_test_split
 
 class BERTDataset(Dataset):
-    def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False, max_samples=None):
+    def __init__(self, dataframe_file, max_len, model_type, only_premise=False, max_samples=None):
         print(f"Loading dataset located in {dataframe_file}")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
@@ -47,7 +47,7 @@ class BERTDataset(Dataset):
 
         self.max_len = max_len
 
-        self.only_hypothesis = only_hypothesis
+        self.only_premise = only_premise
         
         del data
         gc.collect()
@@ -70,7 +70,7 @@ class BERTDataset(Dataset):
                 return_token_type_ids=True,
                 truncation='longest_first'
             )
-            if not self.only_hypothesis
+            if not self.only_premise
             else self.tokenizer.encode_plus(
                 text=sentence_1,
                 add_special_tokens=True,
