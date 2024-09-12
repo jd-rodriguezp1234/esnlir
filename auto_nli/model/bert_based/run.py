@@ -1,5 +1,6 @@
 """Module to train BERT based models"""
 import os
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 import json
 import argparse
 import torch
@@ -129,7 +130,7 @@ if __name__ == '__main__':
 
     test_loaders = {
         test_file.split("/")[-1].replace(".json", ""): BERTDataset(
-            os.path.join(dataset_folder, "test.json"),
+            os.path.join(dataset_folder, test_file),
             max_len,
             model_type,
             only_hypothesis
