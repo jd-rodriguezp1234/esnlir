@@ -103,7 +103,7 @@ if __name__ == '__main__':
     monitoring_metric = params.get("monitor")
     patience = params.get("patience")
     batch_size=params.get("batch_size")
-    only_hypothesis = params.get("only_hypothesis", False)
+    only_premise = params.get("only_premise", False)
     warmup_steps = params.get("warmup_steps")
     random_seed = params.get("random_seed")
     learning_rate = params.get("learning_rate")
@@ -119,7 +119,7 @@ if __name__ == '__main__':
         os.path.join(dataset_folder, "train.json"),
         max_len,
         model_type,
-        only_hypothesis,
+        only_premise,
         max_samples
     )
 
@@ -127,7 +127,7 @@ if __name__ == '__main__':
         os.path.join(dataset_folder, "val.json"),
         max_len,
         model_type,
-        only_hypothesis,
+        only_premise,
         max_samples
     )
 
@@ -136,7 +136,7 @@ if __name__ == '__main__':
             os.path.join(dataset_folder, test_file),
             max_len,
             model_type,
-            only_hypothesis,
+            only_premise,
             max_samples
         )
         for test_file in os.listdir(dataset_folder)
