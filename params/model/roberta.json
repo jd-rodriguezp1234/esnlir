@@ -11,6 +11,6 @@
     "random_seed": 42,
     "learning_rate": 2e-5,
     "device": "cuda:0",
-    "max_samples": 500000,
+    "max_samples": 1000000,
     "max_len": 256
 }

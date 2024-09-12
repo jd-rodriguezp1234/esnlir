@@ -1,15 +1,33 @@
+Some weights of XLMRobertaForSequenceClassification were not initialized from the model checkpoint at FacebookAI/xlm-roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
 Starting model training and evaluation
-Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/train.json
-Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/val.json
-Traceback (most recent call last):
-  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/run.py", line 126, in <module>
-    val_loader = BERTDataset(
-  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/dataset.py", line 23, in __init__
-    data, _ = train_test_split(
-  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_param_validation.py", line 213, in wrapper
-    return func(*args, **kwargs)
-  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/model_selection/_split.py", line 2785, in train_test_split
-    n_train, n_test = _validate_shuffle_split(
-  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/model_selection/_split.py", line 2372, in _validate_shuffle_split
-    raise ValueError(
-ValueError: train_size=500000 should be either positive and smaller than the number of samples 107860 or a float in the (0, 1) range
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/train.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'neutral': 250000, 'entailment': 250000, 'reasoning': 250000, 'contrasting': 250000}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/val.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 26965, 'entailment': 26965, 'neutral': 26965, 'reasoning': 26965}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/test_overlap.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 32103, 'entailment': 32103, 'neutral': 32103, 'reasoning': 32103}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/test_spelling.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 32103, 'entailment': 32103, 'neutral': 32103, 'reasoning': 32103}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/test_negation.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 32103, 'entailment': 32103, 'neutral': 32103, 'reasoning': 32103}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/test_length_mismatch.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 32103, 'entailment': 32103, 'neutral': 32103, 'reasoning': 32103}
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/test.json (max_len=256, model=FacebookAI/xlm-roberta-base, only_premise=False, max_samples=1000000)
+Dataset class count
+{'contrasting': 32103, 'entailment': 32103, 'neutral': 32103, 'reasoning': 32103}
+Training model
+  0%|          | 0/93750 [00:00<?, ?it/s]  0%|          | 1/93750 [00:00<24:52:53,  1.05it/s]  0%|          | 2/93750 [00:01<20:40:40,  1.26it/s]  0%|          | 3/93750 [00:02<19:37:13,  1.33it/s]  0%|          | 4/93750 [00:03<19:06:40,  1.36it/s]  0%|          | 5/93750 [00:03<18:49:13,  1.38it/s]  0%|          | 6/93750 [00:04<18:40:20,  1.39it/s]  0%|          | 7/93750 [00:05<18:34:45,  1.40it/s]  0%|          | 8/93750 [00:05<18:30:54,  1.41it/s]  0%|          | 9/93750 [00:06<18:27:39,  1.41it/s]  0%|          | 10/93750 [00:07<18:26:35,  1.41it/s]  0%|          | 11/93750 [00:07<18:23:49,  1.42it/s]  0%|          | 12/93750 [00:08<18:23:26,  1.42it/s]  0%|          | 13/93750 [00:09<18:23:12,  1.42it/s]  0%|          | 14/93750 [00:10<18:24:39,  1.41it/s]  0%|          | 15/93750 [00:10<18:24:33,  1.41it/s]  0%|          | 16/93750 [00:11<18:23:52,  1.42it/s]  0%|          | 17/93750 [00:12<18:22:32,  1.42it/s]  0%|          | 18/93750 [00:12<18:22:05,  1.42it/s]  0%|          | 19/93750 [00:13<18:21:15,  1.42it/s]  0%|          | 20/93750 [00:14<18:19:23,  1.42it/s]  0%|          | 21/93750 [00:15<18:18:03,  1.42it/s]  0%|          | 22/93750 [00:15<18:17:45,  1.42it/s]  0%|          | 23/93750 [00:16<18:18:27,  1.42it/s]  0%|          | 24/93750 [00:17<18:19:53,  1.42it/s]  0%|          | 25/93750 [00:17<18:19:51,  1.42it/s]  0%|          | 26/93750 [00:18<18:18:22,  1.42it/s]  0%|          | 27/93750 [00:19<18:18:03,  1.42it/s]  0%|          | 28/93750 [00:19<18:17:46,  1.42it/s]  0%|          | 29/93750 [00:20<18:19:22,  1.42it/s]  0%|          | 30/93750 [00:21<18:20:44,  1.42it/s]  0%|          | 31/93750 [00:22<18:22:57,  1.42it/s]  0%|          | 32/93750 [00:22<18:23:48,  1.42it/s]  0%|          | 33/93750 [00:23<18:28:01,  1.41it/s]  0%|          | 34/93750 [00:24<18:25:43,  1.41it/s]  0%|          | 35/93750 [00:24<18:24:25,  1.41it/s]  0%|          | 36/93750 [00:25<18:24:20,  1.41it/s]  0%|          | 37/93750 [00:26<18:24:20,  1.41it/s]  0%|          | 38/93750 [00:27<18:23:18,  1.42it/s]  0%|          | 39/93750 [00:27<18:21:32,  1.42it/s]  0%|          | 40/93750 [00:28<18:30:13,  1.41it/s]  0%|          | 41/93750 [00:29<18:28:42,  1.41it/s]  0%|          | 42/93750 [00:29<18:27:18,  1.41it/s]  0%|          | 43/93750 [00:30<18:27:29,  1.41it/s]  0%|          | 44/93750 [00:31<18:27:09,  1.41it/s]  0%|          | 45/93750 [00:31<18:29:21,  1.41it/s]  0%|          | 46/93750 [00:32<18:31:16,  1.41it/s]  0%|          | 47/93750 [00:33<18:30:38,  1.41it/s]  0%|          | 48/93750 [00:34<18:30:20,  1.41it/s]  0%|          | 49/93750 [00:34<18:28:29,  1.41it/s]  0%|          | 50/93750 [00:35<18:27:28,  1.41it/s]  0%|          | 51/93750 [00:36<18:27:30,  1.41it/s]  0%|          | 52/93750 [00:36<18:26:53,  1.41it/s]  0%|          | 53/93750 [00:37<18:27:54,  1.41it/s]  0%|          | 54/93750 [00:38<18:27:21,  1.41it/s]  0%|          | 55/93750 [00:39<18:29:04,  1.41it/s]  0%|          | 56/93750 [00:39<18:27:29,  1.41it/s]  0%|          | 57/93750 [00:40<18:28:00,  1.41it/s]  0%|          | 58/93750 [00:41<18:27:31,  1.41it/s]  0%|          | 59/93750 [00:41<18:29:39,  1.41it/s]  0%|          | 60/93750 [00:42<18:29:41,  1.41it/s]  0%|          | 61/93750 [00:43<18:31:38,  1.40it/s]  0%|          | 62/93750 [00:44<18:31:44,  1.40it/s]  0%|          | 63/93750 [00:44<18:31:15,  1.41it/s]  0%|          | 64/93750 [00:45<18:31:57,  1.40it/s]  0%|          | 65/93750 [00:46<18:30:44,  1.41it/s]  0%|          | 66/93750 [00:46<18:31:01,  1.41it/s]  0%|          | 67/93750 [00:47<18:33:31,  1.40it/s]  0%|          | 68/93750 [00:48<18:34:13,  1.40it/s]  0%|          | 69/93750 [00:49<18:33:26,  1.40it/s]  0%|          | 70/93750 [00:49<18:33:29,  1.40it/s]  0%|          | 71/93750 [00:50<18:33:25,  1.40it/s]  0%|          | 72/93750 [00:51<18:35:51,  1.40it/s]  0%|          | 73/93750 [00:51<18:34:50,  1.40it/s]  0%|          | 74/93750 [00:52<18:33:57,  1.40it/s]  0%|          | 75/93750 [00:53<18:31:53,  1.40it/s]  0%|          | 76/93750 [00:54<18:32:31,  1.40it/s]  0%|          | 77/93750 [00:54<18:33:07,  1.40it/s]  0%|          | 78/93750 [00:55<18:31:51,  1.40it/s]  0%|          | 79/93750 [00:56<18:32:43,  1.40it/s]  0%|          | 80/93750 [00:56<18:31:37,  1.40it/s]  0%|          | 81/93750 [00:57<18:33:18,  1.40it/s]  0%|          | 82/93750 [00:58<18:34:44,  1.40it/s]  0%|          | 83/93750 [00:59<18:34:38,  1.40it/s]  0%|          | 84/93750 [00:59<18:33:49,  1.40it/s]  0%|          | 85/93750 [01:00<18:34:37,  1.40it/s]  0%|          | 86/93750 [01:01<18:35:52,  1.40it/s]  0%|          | 87/93750 [01:01<18:35:41,  1.40it/s]Traceback (most recent call last):
+  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/run.py", line 182, in <module>
+    trainer.train()
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/transformers/trainer.py", line 1938, in train
+    return inner_training_loop(
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/transformers/trainer.py", line 2284, in _inner_training_loop
+    and (torch.isnan(tr_loss_step) or torch.isinf(tr_loss_step))
+KeyboardInterrupt
