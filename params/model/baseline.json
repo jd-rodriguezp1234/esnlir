@@ -2,6 +2,7 @@
     "dataset_folder": "/data/TESIS/nli-refactor/data/base_dataset",
     "output_folder": "/data/TESIS/nli-refactor/model/baseline",
     "random_seed": 42,
+    "max_samples": 1000000,
     "xgboost_config": {
         "n_estimators": 2000, 
         "max_depth": 10,
@@ -9,7 +10,7 @@
         "subsample": 0.7,
         "colsample_bytree": 0.8, 
         "colsample_bylevel": 0.8, 
-        "device":"cpu",
+        "device":"cuda",
         "eval_metric": ["merror","mlogloss"], 
         "early_stopping_rounds": 1,
         "random_state": 42,

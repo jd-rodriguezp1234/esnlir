@@ -4,13 +4,14 @@ import gc
 import unidecode
 import pandas as pd
 from tqdm import tqdm
-from auto_nli.model.baseline.config import TOKENIZER
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from auto_nli.model.baseline.config import TOKENIZER
 
 class Dataset:
     MIN_DF = 2
-    def __init__(self, dataset_folder: str):
+    def __init__(self, dataset_folder: str, max_samples: int):
         paths = [
             os.path.join(dataset_folder, dataset_file)
             for dataset_file in os.listdir(dataset_folder)
@@ -21,6 +22,8 @@ class Dataset:
             [path for path in paths if "train.json" in path][0],
             lines=True
         )
+        train_dataset = self.downsample_dataset(train_dataset, max_samples)
+        
         train_sentences, train_labels, self.bow_vectorizer, self.label_encoder = self.dataset_to_bow(
             train_dataset,
             None,
@@ -42,6 +45,7 @@ class Dataset:
                 split = path.split("/")[-1].replace(".json", "")
                 print(f"Loading split {split}")
                 data = pd.read_json(path, lines=True)
+                data = self.downsample_dataset(data, None)
                 sentences, labels = self.dataset_to_bow(
                     data,
                     self.bow_vectorizer,
@@ -55,6 +59,18 @@ class Dataset:
                         "domain": data["domain"].tolist()
                 }
                 gc.collect()
+
+    def downsample_dataset(self, data, max_samples: int):
+        if max_samples is not None:
+            if max_samples <= len(data):
+                data["connector_type__dataset"] = data["connector_type"] + " " + data["dataset"]
+                data, _ = train_test_split(
+                    data,
+                    train_size=max_samples,
+                    stratify=data["connector_type__dataset"]
+                )
+                gc.collect()
+        return data
 
     def preprocess_document(self, doc_text: str) -> list[str]:
         # Normalize tokens

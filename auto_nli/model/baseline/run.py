@@ -52,10 +52,11 @@ if __name__ == '__main__':
     dataset_folder = config["dataset_folder"]
     output_folder = config["output_folder"]
     random_seed = config["random_seed"]
+    max_samples = config.get("max_samples", None)
     xgboost_config = config["xgboost_config"]
     seed_everything(random_seed)
 
-    dataset = Dataset(dataset_folder)
+    dataset = Dataset(dataset_folder, max_samples)
 
     model = xgb.XGBClassifier(
         **xgboost_config
