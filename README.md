@@ -1,7 +1,36 @@
-# NLI pipeline
+# Spanish NLI pipeline
 This pipeline makes it easier to develop and train NLI models automatically.
 
+## Prerequisites
+Make sure you have the following versions of CUDA and NVCC:
+```
+CUDA Version: 12.4
+```
+```
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2021 NVIDIA Corporation
+Built on Thu_Nov_18_09:45:30_PST_2021
+Cuda compilation tools, release 11.5, V11.5.119
+Build cuda_11.5.r11.5/compiler.30672275_0
+```
+Also make sure you have python 3.11  and poetry installed in your machine.
+
+## Instalation
+First install the prerequisites with a process similar to [this one](https://www.cherryservers.com/blog/install-cuda-ubuntu), and then in a terminal go to the root of the project and install with poetry.
+```
+poetry install
+```
+Once the project is installed, activate the virtual environment with this command:
+```
+poetry shell
+```
+With the virtual environment activated you can execute the commands that complete the NLI pipeline and are in the following sections.
+
+
 ## Execution of extraction of pairs
+Pairs are extracted from xml files in the Wikipedia dump format. You can use the processing found in notebooks/0_preprocessing to learn how to do it. These are de commands to execute pair extraction from each xml file, using a configuration file in the params folder and saving the output to a log file.
+
+```
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esbooks__crawling.json" >& "logs/extraction/esbooks__crawling.log"
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esbooks__gutenberg.json" >& "logs/extraction/esbooks__gutenberg.log"
@@ -99,8 +128,12 @@ python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refac
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/escomments__reddit.json" >& "logs/extraction/escomments__reddit.log"
 
 python -W ignore auto_nli/extraction/run.py --config-file "/data/TESIS/nli-refactor/params/extraction/esbooks__libreriaunal.json" >& "logs/extraction/esbooks__libreriaunal.log"
+```
 
 ## Execution of train/val/test split
+Training, validation and testing splits are made for each of the jsonl files generated in the extraction of pairs phase, with a command that reads a configuration file and saves the execution output to a log file.
+
+```
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__crawling.json" >& "logs/train_test_split/esbooks__crawling.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__gutenberg.json" >& "logs/train_test_split/esbooks__gutenberg.log"
@@ -190,17 +223,23 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/escomments__reddit.json" >& "logs/train_test_split/escomments__reddit.log"
 
 python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli-refactor/params/train_test_split/esbooks__libreriaunal.json" >& "logs/train_test_split/esbooks__libreriaunal.log"
+```
 
 ## Dataset formation
-
+All the individual splits from each dataset are merged using this command:
+```
 python -W ignore auto_nli/split_merge/run.py --config-file "/data/TESIS/nli-refactor/params/split_merge/base_dataset.json" >& "/data/TESIS/nli-refactor/logs/split_merge/base_dataset.log"
+```
+## Evaluation and training
+XGBoost Baseline and BERT models were trained with these commands, starting from the merged dataset, a configuration file and a log file as log output. XGBoost baseline is trained using XGB library, while BERT models are trained using a trainer from huggingfaces.
 
 ## Baseline evaluation
+```
 python -W ignore auto_nli/model/baseline/run.py --config-file "/data/TESIS/nli-refactor/params/model/baseline.json" >& "/data/TESIS/nli-refactor/logs/model/baseline.log"
-
+```
 ## Roberta based models evaluation
 These models were ran on a University server. As such, the GPU for the pytorch trainer was selected using the line 3 of the script: nli-refactor/auto_nli/model/bert_based/run.py. If you need to run the trainer to work in all the GPU available just comment this line.
-
+```
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta.log"
 
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta_annot.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta_annot.log"
@@ -208,3 +247,4 @@ python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodrigu
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/xlmroberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/xlmroberta.log"
 
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/xlmroberta_annot.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/xlmroberta_annot.log"
+```
