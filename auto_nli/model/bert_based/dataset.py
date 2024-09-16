@@ -9,15 +9,26 @@ import transformers
 from transformers import AutoTokenizer
 
 from sklearn.utils.class_weight import compute_class_weight
+from sklearn.model_selection import train_test_split
 
 class BERTDataset(Dataset):
-    def __init__(self, dataframe_file, max_len, model_type, only_hypothesis=False):
-        print(f"Loading dataset located in {dataframe_file}")
+    def __init__(self, dataframe_file, max_len, model_type, only_premise=False, max_samples=None):
+        print(f"Loading dataset located in {dataframe_file} (max_len={max_len}, model={model_type}, only_premise={only_premise}, max_samples={max_samples})")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_type
         )
         data = pd.read_json(dataframe_file, lines=True).sort_values("connector_type")
-
+        if max_samples is not None:
+            if max_samples <= len(data):
+                data["connector_type__dataset"] = data["connector_type"] + " " + data["dataset"]
+                data, _ = train_test_split(
+                    data,
+                    train_size=max_samples,
+                    stratify=data["connector_type__dataset"]
+                )
+                gc.collect()
+        print("Dataset class count")
+        print(data["connector_type"].value_counts().to_dict())
         self.classes = sorted(data["connector_type"].unique())
 
         self.class_weights = compute_class_weight(
@@ -38,7 +49,7 @@ class BERTDataset(Dataset):
 
         self.max_len = max_len
 
-        self.only_hypothesis = only_hypothesis
+        self.only_premise = only_premise
         
         del data
         gc.collect()
@@ -61,7 +72,7 @@ class BERTDataset(Dataset):
                 return_token_type_ids=True,
                 truncation='longest_first'
             )
-            if not self.only_hypothesis
+            if not self.only_premise
             else self.tokenizer.encode_plus(
                 text=sentence_1,
                 add_special_tokens=True,

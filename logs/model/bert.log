@@ -1,0 +1,22 @@
+Starting model training and evaluation
+Loading dataset located in /home/jdrodriguezp1234/nli-refactor/data/base_dataset/train.json
+Traceback (most recent call last):
+  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/run.py", line 117, in <module>
+    train_loader = BERTDataset(
+  File "/home/jdrodriguezp1234/nli-refactor/auto_nli/model/bert_based/dataset.py", line 23, in __init__
+    self.class_weights = compute_class_weight(
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_param_validation.py", line 213, in wrapper
+    return func(*args, **kwargs)
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/class_weight.py", line 69, in compute_class_weight
+    y_ind = le.fit_transform(y)
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/preprocessing/_label.py", line 115, in fit_transform
+    self.classes_, y = _unique(y, return_inverse=True)
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_encode.py", line 42, in _unique
+    return _unique_python(
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_encode.py", line 186, in _unique_python
+    ret += (_map_to_integer(values, uniques),)
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_encode.py", line 165, in _map_to_integer
+    return np.array([table[v] for v in values])
+  File "/home/jdrodriguezp1234/.cache/pypoetry/virtualenvs/auto-nli-uRi7TU2_-py3.10/lib/python3.10/site-packages/sklearn/utils/_encode.py", line 165, in <listcomp>
+    return np.array([table[v] for v in values])
+KeyboardInterrupt

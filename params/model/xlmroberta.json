@@ -1,0 +1,16 @@
+{
+    "model_type": "FacebookAI/xlm-roberta-base",
+    "dataset_folder": "/home/jdrodriguezp1234/nli-refactor/data/base_dataset",
+    "n_epochs": 6,
+    "output_folder": "/home/jdrodriguezp1234/nli-refactor/model/xlmroberta",
+    "monitor": "f1_score",
+    "patience": 3,
+    "batch_size": 64,
+    "only_premise": false,
+    "warmup_steps": 0,
+    "random_seed": 42,
+    "learning_rate": 2e-5,
+    "device": "cuda:0",
+    "max_samples": 1000000,
+    "max_len": 256
+}
