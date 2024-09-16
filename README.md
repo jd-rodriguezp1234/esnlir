@@ -199,9 +199,12 @@ python -W ignore auto_nli/split_merge/run.py --config-file "/data/TESIS/nli-refa
 python -W ignore auto_nli/model/baseline/run.py --config-file "/data/TESIS/nli-refactor/params/model/baseline.json" >& "/data/TESIS/nli-refactor/logs/model/baseline.log"
 
 ## Roberta based models evaluation
-python -W ignore auto_nli/model/bert_based/run.py --config-file "/data/TESIS/nli-refactor/params/model/roberta.json" >& "/data/TESIS/nli-refactor/logs/model/roberta.log"
-
-### Execution in university server
-python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta.log"
+These models were ran on a University server. As such, the GPU for the pytorch trainer was selected using the line 3 of the script: nli-refactor/auto_nli/model/bert_based/run.py. If you need to run the trainer to work in all the GPU available just comment this line.
 
 python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta.log"
+
+python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/roberta_annot.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/roberta_annot.log"
+
+python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/xlmroberta.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/xlmroberta.log"
+
+python -W ignore auto_nli/model/bert_based/run.py --config-file "/home/jdrodriguezp1234/nli-refactor/params/model/xlmroberta_annot.json" >& "/home/jdrodriguezp1234/nli-refactor/logs/model/xlmroberta_annot.log"
