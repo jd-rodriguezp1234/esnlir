@@ -1,54 +1,36 @@
 Starting premise-hypotheses pair collection
 Loading pairs
-0it [00:00, ?it/s]19801it [00:00, 197991.31it/s]20842it [00:00, 197607.23it/s]
+0it [00:00, ?it/s]10700it [00:00, 200831.68it/s]
 Finding class count
-  0%|          | 0/20842 [00:00<?, ?it/s]100%|██████████| 20842/20842 [00:00<00:00, 2753746.54it/s]
-  0%|          | 0/20842 [00:00<?, ?it/s]100%|██████████| 20842/20842 [00:00<00:00, 3187750.57it/s]
-  0%|          | 0/20198 [00:00<?, ?it/s]100%|██████████| 20198/20198 [00:00<00:00, 4284672.88it/s]
-  0%|          | 0/20198 [00:00<?, ?it/s]100%|██████████| 20198/20198 [00:00<00:00, 4260967.32it/s]
-  0%|          | 0/20198 [00:00<?, ?it/s]100%|██████████| 20198/20198 [00:00<00:00, 4471710.33it/s]
+  0%|          | 0/10700 [00:00<?, ?it/s]100%|██████████| 10700/10700 [00:00<00:00, 3077913.23it/s]
+  0%|          | 0/10700 [00:00<?, ?it/s]100%|██████████| 10700/10700 [00:00<00:00, 3445079.67it/s]
+  0%|          | 0/957 [00:00<?, ?it/s]100%|██████████| 957/957 [00:00<00:00, 4871297.24it/s]
+  0%|          | 0/957 [00:00<?, ?it/s]100%|██████████| 957/957 [00:00<00:00, 5260745.65it/s]
+  0%|          | 0/957 [00:00<?, ?it/s]100%|██████████| 957/957 [00:00<00:00, 5152694.39it/s]
 Finding class count
-  0%|          | 0/6132 [00:00<?, ?it/s]100%|██████████| 6132/6132 [00:00<00:00, 2223905.93it/s]
+  0%|          | 0/128 [00:00<?, ?it/s]100%|██████████| 128/128 [00:00<00:00, 2544411.91it/s]
 connector_type
-contrasting    1533
-reasoning      1533
-entailment     1533
-Neutral        1533
+contrasting    32
+reasoning      32
+entailment     32
+Neutral        32
 Name: count, dtype: int64
-Finding class count
-  0%|          | 0/5061 [00:00<?, ?it/s]100%|██████████| 5061/5061 [00:00<00:00, 2720411.71it/s]
-  0%|          | 0/5061 [00:00<?, ?it/s]100%|██████████| 5061/5061 [00:00<00:00, 3374781.01it/s]
-  0%|          | 0/5033 [00:00<?, ?it/s]100%|██████████| 5033/5033 [00:00<00:00, 5453353.66it/s]
-  0%|          | 0/5033 [00:00<?, ?it/s]100%|██████████| 5033/5033 [00:00<00:00, 5443510.06it/s]
-  0%|          | 0/5033 [00:00<?, ?it/s]100%|██████████| 5033/5033 [00:00<00:00, 4937995.80it/s]
-Finding class count
-  0%|          | 0/615 [00:00<?, ?it/s]100%|██████████| 615/615 [00:00<00:00, 2659275.22it/s]
-  0%|          | 0/615 [00:00<?, ?it/s]100%|██████████| 615/615 [00:00<00:00, 3307047.38it/s]
-  0%|          | 0/615 [00:00<?, ?it/s]100%|██████████| 615/615 [00:00<00:00, 4759219.48it/s]
-  0%|          | 0/615 [00:00<?, ?it/s]100%|██████████| 615/615 [00:00<00:00, 4741722.35it/s]
-  0%|          | 0/615 [00:00<?, ?it/s]100%|██████████| 615/615 [00:00<00:00, 4903986.62it/s]
-Finding class count
-  0%|          | 0/456 [00:00<?, ?it/s]100%|██████████| 456/456 [00:00<00:00, 2641716.33it/s]
-  0%|          | 0/456 [00:00<?, ?it/s]100%|██████████| 456/456 [00:00<00:00, 2988441.60it/s]
-  0%|          | 0/449 [00:00<?, ?it/s]100%|██████████| 449/449 [00:00<00:00, 4743683.87it/s]
-  0%|          | 0/449 [00:00<?, ?it/s]100%|██████████| 449/449 [00:00<00:00, 4719906.01it/s]
-  0%|          | 0/449 [00:00<?, ?it/s]100%|██████████| 449/449 [00:00<00:00, 4743683.87it/s]
-  0%|          | 0/432 [00:00<?, ?it/s]100%|██████████| 432/432 [00:00<00:00, 4345178.24it/s]
-  0%|          | 0/596 [00:00<?, ?it/s]100%|██████████| 596/596 [00:00<00:00, 3144409.04it/s]
-  0%|          | 0/5032 [00:00<?, ?it/s]100%|██████████| 5032/5032 [00:00<00:00, 2851741.35it/s]
-  0%|          | 0/20842 [00:00<?, ?it/s]100%|██████████| 20842/20842 [00:00<00:00, 4095080.53it/s]
-Finding class count
-  0%|          | 0/16739 [00:00<?, ?it/s]100%|██████████| 16739/16739 [00:00<00:00, 2762154.96it/s]
-  0%|          | 0/16739 [00:00<?, ?it/s]100%|██████████| 16739/16739 [00:00<00:00, 3520809.12it/s]
-  0%|          | 0/16739 [00:00<?, ?it/s]100%|██████████| 16739/16739 [00:00<00:00, 4477008.97it/s]
-  0%|          | 0/16739 [00:00<?, ?it/s]100%|██████████| 16739/16739 [00:00<00:00, 4298038.24it/s]
-  0%|          | 0/16739 [00:00<?, ?it/s]100%|██████████| 16739/16739 [00:00<00:00, 4247335.43it/s]
-Saving train split
-  0%|          | 0/5052 [00:00<?, ?it/s]100%|██████████| 5052/5052 [00:00<00:00, 164326.89it/s]
-Saving val split
-  0%|          | 0/596 [00:00<?, ?it/s]100%|██████████| 596/596 [00:00<00:00, 165813.56it/s]
-Saving test split
-  0%|          | 0/432 [00:00<?, ?it/s]100%|██████████| 432/432 [00:00<00:00, 165322.93it/s]
-Train length: 5052
-Val length: 596
-Test length: 432
+Traceback (most recent call last):
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/run.py", line 33, in <module>
+    train_test_splitter.run()
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 192, in run
+    X_train, X_test, X_val = self.pair_train_test_split(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 120, in pair_train_test_split
+    train_inds, test_val_inds = next(
+                                ^^^^^
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1843, in split
+    for train, test in self._iter_indices(X, y, groups):
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2094, in _iter_indices
+    for group_train, group_test in super()._iter_indices(X=classes):
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1849, in _iter_indices
+    n_train, n_test = _validate_shuffle_split(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2355, in _validate_shuffle_split
+    raise ValueError(
+ValueError: test_size=10 should be either positive and smaller than the number of samples 4 or a float in the (0, 1) range

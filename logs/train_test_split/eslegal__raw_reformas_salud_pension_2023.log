@@ -1,33 +1,19 @@
 Starting premise-hypotheses pair collection
 Loading pairs
-
-0it [00:00, ?it/s]
-321it [00:00, 163573.27it/s]
+0it [00:00, ?it/s]231it [00:00, 158417.96it/s]
 Finding class count
-
-  0%|          | 0/321 [00:00<?, ?it/s]
-100%|██████████| 321/321 [00:00<00:00, 2840446.38it/s]
-
-  0%|          | 0/321 [00:00<?, ?it/s]
-100%|██████████| 321/321 [00:00<00:00, 2876862.36it/s]
-
-  0%|          | 0/321 [00:00<?, ?it/s]
-100%|██████████| 321/321 [00:00<00:00, 3781942.65it/s]
-
-  0%|          | 0/321 [00:00<?, ?it/s]
-100%|██████████| 321/321 [00:00<00:00, 3948303.77it/s]
-
-  0%|          | 0/321 [00:00<?, ?it/s]
-100%|██████████| 321/321 [00:00<00:00, 4129974.18it/s]
+  0%|          | 0/231 [00:00<?, ?it/s]100%|██████████| 231/231 [00:00<00:00, 2583691.26it/s]
+  0%|          | 0/231 [00:00<?, ?it/s]100%|██████████| 231/231 [00:00<00:00, 2824735.35it/s]
+  0%|          | 0/231 [00:00<?, ?it/s]100%|██████████| 231/231 [00:00<00:00, 3229614.08it/s]
+  0%|          | 0/231 [00:00<?, ?it/s]100%|██████████| 231/231 [00:00<00:00, 3472703.31it/s]
+  0%|          | 0/231 [00:00<?, ?it/s]100%|██████████| 231/231 [00:00<00:00, 3769977.53it/s]
 Finding class count
-
-  0%|          | 0/20 [00:00<?, ?it/s]
-100%|██████████| 20/20 [00:00<00:00, 873813.33it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]100%|██████████| 12/12 [00:00<00:00, 571950.55it/s]
 connector_type
-entailment     5
-reasoning      5
-contrasting    5
-Neutral        5
+entailment     3
+reasoning      3
+contrasting    3
+Neutral        3
 Name: count, dtype: int64
 Traceback (most recent call last):
   File "/data/TESIS/nli-refactor/auto_nli/train_test_split/run.py", line 33, in <module>
@@ -38,13 +24,13 @@ Traceback (most recent call last):
   File "/data/TESIS/nli-refactor/auto_nli/train_test_split/splits_formation.py", line 120, in pair_train_test_split
     train_inds, test_val_inds = next(
                                 ^^^^^
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1843, in split
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1843, in split
     for train, test in self._iter_indices(X, y, groups):
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2094, in _iter_indices
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2094, in _iter_indices
     for group_train, group_test in super()._iter_indices(X=classes):
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1849, in _iter_indices
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 1849, in _iter_indices
     n_train, n_test = _validate_shuffle_split(
                       ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/johan/.cache/pypoetry/virtualenvs/auto-nli-iIStkPzQ-py3.11/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2355, in _validate_shuffle_split
+  File "/data/TESIS/nli-refactor/.venv/lib/python3.11/site-packages/sklearn/model_selection/_split.py", line 2355, in _validate_shuffle_split
     raise ValueError(
 ValueError: test_size=1 should be either positive and smaller than the number of samples 1 or a float in the (0, 1) range
