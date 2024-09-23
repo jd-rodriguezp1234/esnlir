@@ -3,6 +3,7 @@ import spacy
 import json
 from copy import deepcopy
 from tqdm import tqdm
+import pandas as pd
 import numpy as np
 from joblib import Parallel, delayed
 from auto_nli.extraction.config import SPACY_BATCH_SIZE, CPU_COUNT
@@ -62,6 +63,15 @@ class ExampleSelector:
                 example["id"] = file_ids[ix].split("/")[-1].replace(".npy", "")
                 valid_examples.append(example)
         return valid_examples
+    
+    def deescape_xml_chars_from_text(self, text):
+        return (text
+            .replace("&quot;", '"')
+            .replace("&apos;", "'")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&amp;", "&")
+        )
 
     def run(self,file_paths, output_file):
         step = len(file_paths)//CPU_COUNT
@@ -79,3 +89,12 @@ class ExampleSelector:
                 for valid_example in valid_examples:
                     f.write(json.dumps(valid_example))
                     f.write("\n")
+        df_examples = pd.read_json(output_file, lines=True)
+        df_examples["sentence_1"] = df_examples["sentence_1"].apply(
+            self.deescape_xml_chars_from_text
+        )
+        df_examples["sentence_2"] = df_examples["sentence_2"].apply(
+            self.deescape_xml_chars_from_text
+        )
+        df_examples.drop_duplicates(subset=["sentence_1", "sentence_2"], inplace=True)
+        df_examples.to_json(output_file, orient='records', lines=True)
