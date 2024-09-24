@@ -226,12 +226,15 @@ python -W ignore auto_nli/train_test_split/run.py --config-file "/data/TESIS/nli
 ```
 
 ## Dataset formation
-All the individual splits from each dataset are merged using this command:
+All the individual splits from each dataset are merged using this command. To collect the list of corpora that can be used to generate the final dataset, the dataset_stats.csv file, execute the notebook `notebooks/2_train_test_split/dataset_stats/split_count`.ipynb. Then add a column `only_test` deciding whether to use the corpora in test only (TRUE, otherwise FALSE): 
 ```
 python -W ignore auto_nli/split_merge/run.py --config-file "/data/TESIS/nli-refactor/params/split_merge/base_dataset.json" >& "/data/TESIS/nli-refactor/logs/split_merge/base_dataset.log"
 ```
 ## Evaluation and training
 XGBoost Baseline and BERT models were trained with these commands, starting from the merged dataset, a configuration file and a log file as log output. XGBoost baseline is trained using XGB library, while BERT models are trained using a trainer from huggingfaces.
+
+### Stress tests
+Stress tests are generated from the base_dataset (Dataset formation) using the notebook `notebooks/3_stress_test/stress_test_generator.ipynb`
 
 ## Baseline evaluation
 ```
