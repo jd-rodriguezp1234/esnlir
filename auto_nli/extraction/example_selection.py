@@ -1,12 +1,14 @@
 import os
 import spacy
 import json
+from html import unescape
 from copy import deepcopy
 from tqdm import tqdm
 import pandas as pd
 import numpy as np
 from joblib import Parallel, delayed
 from auto_nli.extraction.config import SPACY_BATCH_SIZE, CPU_COUNT
+
 
 class ExampleSelector:
     def __init__(self, sentence_parser_id: str, subject_tags: list[str], predicate_tags: list[str]):
@@ -64,14 +66,12 @@ class ExampleSelector:
                 valid_examples.append(example)
         return valid_examples
     
-    def deescape_xml_chars_from_text(self, text):
-        return (text
-            .replace("&quot;", '"')
-            .replace("&apos;", "'")
-            .replace("&lt;", "<")
-            .replace("&gt;", ">")
-            .replace("&amp;", "&")
-        )
+    def unescape_completely(self, s: str):
+        unescaped = ""
+        while unescaped != s:
+            s = unescape(s)
+            unescaped = unescape(s)
+        return s
 
     def run(self,file_paths, output_file):
         step = len(file_paths)//CPU_COUNT
@@ -91,10 +91,10 @@ class ExampleSelector:
                     f.write("\n")
         df_examples = pd.read_json(output_file, lines=True)
         df_examples["sentence_1"] = df_examples["sentence_1"].apply(
-            self.deescape_xml_chars_from_text
+            self.unescape_completely
         )
         df_examples["sentence_2"] = df_examples["sentence_2"].apply(
-            self.deescape_xml_chars_from_text
+            self.unescape_completely
         )
         df_examples.drop_duplicates(subset=["sentence_1", "sentence_2"], inplace=True)
         df_examples.to_json(output_file, orient='records', lines=True)
